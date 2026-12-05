@@ -21,8 +21,11 @@ there.
   resolve every concept ("spacing M", "section padding", "brand colour") through
   its *Concept map*. If it is missing or stale, run the `design-system` skill.
 - **What to write:** [PROJECT_BRIEF.md](PROJECT_BRIEF.md) — business, audience,
-  voice, pages, content sources. Anything still `_TODO_` is unknown: ask, never
-  invent content, contact details or claims.
+  voice, pages, content sources — and the site's own **Site context**
+  (`brxprod/get-site-context`), the brief its owner wrote for AI in BRXProd.
+  `init-brxprod` copies what the Site context says into the brief; where the
+  two disagree, ask. Anything still `_TODO_` is unknown: ask, never invent
+  content, contact details or claims.
 
 ## Order of authority
 
@@ -450,8 +453,9 @@ some concepts the other has (Core Framework: no width, measure, line-height,
 transition or ratio tokens); the concept map shows these as *not found*.
 
 **Colours deferred to the brief:** if `PROJECT_BRIEF.md` › Colour scheme is
-marked *Deferred* and still `_TODO_`, don't pick colours yourself — ask, or
-build with the current palette. Once the user fills it in, apply it with
+marked *Deferred* and still `_TODO_`, don't pick colours yourself — check the
+Site context (`brxprod/get-site-context`) for them, else ask, or build with the
+current palette. Once the user fills it in, apply it with
 `init-brxprod` step 5 (5c–5e) before building more.
 
 **Changing colours:** change only each colour's root (unsuffixed) value —

@@ -77,7 +77,8 @@ publish). Never invented for a real business.
 ## Colour scheme
 
 **Theme:** _TODO_ — **Light** (light page, dark text) or **Dark** (dark page,
-light text). `init-brxprod` asks whether to set this now or here in the brief;
+light text). `init-brxprod` asks whether to take this from the site's Site
+context, set it now, or here in the brief;
 it decides the Surfaces and the page colours, which are set after Primary and
 Secondary below. If you fill this section in later, re-run `/init-brxprod` (or
 ask the agent to apply the brief's colours) to write them to the site.

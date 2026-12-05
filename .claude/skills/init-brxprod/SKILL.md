@@ -1,6 +1,6 @@
 ---
 name: init-brxprod
-description: One-command setup (and re-check) of a BRXProd project — connects the site if needed, installs the BRXProd agent skills, checks the site is ready for agent work (Bricks abilities, BRXProd ability groups, framework, class sets, theme style, code manager, snippets), creates PROJECT_BRIEF.md, asks whether to define the theme and colours now or later in the brief — if now, asks light or dark and the primary/secondary colours then sets the palette, Surfaces and page colours — generates DESIGN_SYSTEM.md, asks GSAP or Bricks Interactions for motion. Never offers or inserts Bricks Wireframes templates. Use when the user runs `/init-brxprod`, starts a new project from the base, or asks whether the project/site is ready to build on. Safe to re-run; done steps are skipped.
+description: One-command setup (and re-check) of a BRXProd project — connects the site if needed, installs the BRXProd agent skills, checks the site is ready for agent work (Bricks abilities, BRXProd ability groups, framework, class sets, theme style, code manager, snippets), creates PROJECT_BRIEF.md (filled from the site's own Site context where it has one), asks whether to take the theme and colours from the Site context, define them now or later in the brief — if now, asks light or dark and the primary/secondary colours then sets the palette, Surfaces and page colours — generates DESIGN_SYSTEM.md, asks GSAP or Bricks Interactions for motion. Never offers or inserts Bricks Wireframes templates. Use when the user runs `/init-brxprod`, starts a new project from the base, or asks whether the project/site is ready to build on. Safe to re-run; done steps are skipped.
 ---
 
 # /init-brxprod [site-url]
@@ -116,13 +116,34 @@ Read-only. Prints PASS / WARN / FAIL lines, each FAIL/WARN with the fix, and a
 - If `facts.bricksPostTypes` lacks a type the brief needs (e.g. `post`), say so:
   Bricks → Settings → Post types.
 
-## 4. Project brief
+## 4. Project brief — and the site's Site context
 
 If `PROJECT_BRIEF.md` is missing, copy
 `.claude/skills/init-brxprod/templates/PROJECT_BRIEF.md` to the project root.
-Don't fill it in from guesses — ask the user to complete it (or to answer its
-questions in chat, then write their answers in). It must exist before step 5,
-which writes the theme and colours into it.
+It must exist before step 5, which writes the theme and colours into it.
+
+**Then read the Site context** — the brief the site owner wrote for AI in
+BRXProd (Settings → AI → Site context), held on the site:
+
+```bash
+novamira run brxprod/get-site-context --json
+```
+
+- **Ability not listed** (BRXProd older than 1.5.31, or the **Read-only tools**
+  group switched off): say which, and carry on with the brief alone.
+- **Empty `context`**: nothing to use; carry on with the brief alone.
+- **Has text**: it is the owner's own words, not a guess, so copy what it
+  states into the matching `PROJECT_BRIEF.md` sections (business, audience,
+  voice, pages, content sources, visual language, motion) and write
+  `Source: Site context` under each section you filled. Never overwrite a
+  section the user already filled in; where the two disagree, list the
+  differences and ask which is right. **Leave the Colour scheme to step 5**
+  (it is written to the site, so it needs the user's approval first).
+  Report which sections came from the Site context.
+
+Anything neither source says stays `_TODO_`: ask the user to complete it (or to
+answer its questions in chat, then write their answers in). Don't fill it in
+from guesses.
 
 ## 5. Theme and colours — light or dark, then Primary / Secondary, then Surfaces
 
@@ -134,15 +155,25 @@ or `failing` and every `page` entry has `followsSurface1: true`.
 
 If the brief's Colour scheme already has the Theme and role colours filled in
 (but they aren't applied yet), skip this question and apply them (5c–5e).
-Otherwise **ask the user one question** before any design question:
+Otherwise **ask the user one question** before any design question. Offer
+**From the Site context** whenever step 4 found Site context text, and put it
+first when that text mentions a theme (light/dark) or any colours:
 
+- **From the Site context** — take the Theme and the colours from the Site
+  context you read in step 4 (re-read it with `brxprod/get-site-context` if the
+  user has changed it since). Ask only for what it doesn't say — 5a for a
+  missing Theme, 5b for missing Primary / Secondary. Map its colours to the
+  roles per 5b, **show the mapping and contrast check and get approval before
+  writing**, write them into `PROJECT_BRIEF.md` › Colour scheme with
+  `Source: Site context`, then run 5c–5e.
 - **Define them now** — continue with 5a–5e.
 - **Later, in the project brief** — ask nothing about theme or colours. Mark
   `PROJECT_BRIEF.md` › Colour scheme `Deferred — to be filled in the brief`,
   skip 5a–5e, and carry on with step 6. Tell the user that once they fill in
-  the Theme and colours, re-running `/init-brxprod` (or asking the agent to
-  apply the brief's colours) runs 5c–5e. Until then the site keeps its
-  current palette and Surfaces.
+  the Theme and colours (in the brief, or in the site's Site context),
+  re-running `/init-brxprod` (or asking the agent to apply the brief's
+  colours) runs 5c–5e. Until then the site keeps its current palette and
+  Surfaces.
 
 When defining now, run the parts that aren't done, **in this order** — the
 Surfaces and page colours are derived from the palette, so they come last.
@@ -248,7 +279,8 @@ the report.
 
 Skip if `PROJECT_BRIEF.md` › Visual language is filled in **and** applied.
 
-- If a brief, mood board or screenshots exist, **look at them** and fill the
+- If a brief, the Site context (step 4), a mood board or screenshots exist,
+  **look at them** and fill the
   brief's *Visual language* section from what they show (AGENTS.md › Design
   fidelity). Otherwise ask the user one question: pill, rounded or square
   buttons, and large or small card corners.
@@ -261,8 +293,9 @@ Skip if `PROJECT_BRIEF.md` › Visual language is filled in **and** applied.
 
 ## 7. Motion — GSAP or Bricks Interactions
 
-Skip if `PROJECT_BRIEF.md` › Motion already records a choice. Otherwise **ask
-the user** which the site uses for animations and transitions:
+Skip if `PROJECT_BRIEF.md` › Motion already records a choice (including one
+step 4 copied from the Site context). Otherwise **ask the user** which the
+site uses for animations and transitions:
 
 - **GSAP** — effects adapted from the GSAP Prompt Library
   (https://gsap.brxprod.com/), loaded by BRXProd's `gsap-loader` snippet.
@@ -289,5 +322,7 @@ Write the answer into `PROJECT_BRIEF.md` › Motion. Then:
 
 A short checklist: connection, skills (versions, whether a new chat is
 needed), status FAILs with their fixes, framework + house-rule set,
-theme (light/dark) + role colours, or *colours deferred to the brief*, Surfaces state (`failing`, page follows Surface 1), design-system counts, brief state, motion choice, and a clear verdict:
+Site context (read / empty / ability unavailable, and which brief sections came
+from it), theme (light/dark) + role colours and where they came from, or
+*colours deferred to the brief*, Surfaces state (`failing`, page follows Surface 1), design-system counts, brief state, motion choice, and a clear verdict:
 **ready to build** or **blocked by …**.
