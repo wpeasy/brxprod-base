@@ -136,7 +136,7 @@ anything a client wrote.
 
 ## If an ability is missing
 
-These abilities sit behind their own switch at **Settings → AI Tools →
+These abilities sit behind their own switch at **Settings → AI Settings →
 WordPress Abilities → Client Feedback**, off by default, and Client Feedback is
 a **Pro** feature — on a free licence the switch cannot enable them.
 

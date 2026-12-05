@@ -96,7 +96,7 @@ missing rather than retrying or routing around it.
 
 ## If an ability is missing
 
-Notes abilities are behind their own switch at **Settings → AI Tools → WordPress
+Notes abilities are behind their own switch at **Settings → AI Settings → WordPress
 Abilities → Notes**, off by default, and Notes is a **Pro** feature — so on a
 free licence the switch cannot enable them.
 
