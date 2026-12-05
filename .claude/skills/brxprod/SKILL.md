@@ -29,6 +29,11 @@ serves, its tone, services, pages and conventions — in Settings → AI Agent.
 `get-context` tells you whether one exists (`siteContext.written`). Follow it as
 guidance about the site; the person's own request still comes first. See Rule 7.
 
+**Then read `sections.building`** of `get-design-instructions` (plugin 1.5.31+):
+the building rules the plugin's own AI chat follows — doing only what was asked,
+one-call colours, fonts and drawn graphics, publishing, headers, sections and
+grids, sliders, and changing an existing layout. See Rule 10.
+
 **Those rules outrank this file.** This skill describes how BRXProd sites work
 in general; that ability describes how *this* site works, and the owner can
 change it without anyone republishing a skill. Where the two disagree, the site
@@ -203,6 +208,8 @@ Reach for BRXProd abilities only for these:
 | `brxprod/list-snippets`, `install-snippet` | install one of the plugin's own bundled snippets |
 | `brxprod/get-diagnostics` | server / WP / plugin diagnostics for support |
 | `brxprod/set-brand-colors` | set or add palette colours, their shades and the a11y text colours in one call — see Rule 4 |
+| `brxprod/set-fonts` | set the heading and body fonts in one call: checks the names against Google Fonts and the site's Custom Fonts, then writes the site-wide Theme Style — see Rule 10 |
+| `brxprod/set-post-status` | publish a page or template that is a WordPress draft, or take one back to draft (`bricks/publish-draft` is only for Bricks' own drafts) — see Rule 10 |
 | `brxprod/regenerate-a11y-colors` | recompute the `--brxp-a11y-*-text` variables after the site's colours change — see Rule 4 |
 | `brxprod/get-site-context` | the Site context the owner wrote for AI: purpose, audience, tone, conventions — **read it before building**, see Rule 7 |
 | `brxprod/set-site-context` | write it, or add to it — see Rule 7 |
@@ -225,8 +232,8 @@ identical from outside. `get-context` reports the group state: anything
 it lists under `abilityGroups.unavailable` is off, and it names the switch. Tell
 the user which one to turn on; do not work around it, and do not report a fault.
 An ability your plugin version predates is also simply absent: `set-brand-colors`,
-`get-snippet` and `update-snippet` arrived in 1.5.13; `get-site-context` and
-`set-site-context` in 1.5.31. The AI Completion prompt abilities are absent on
+`get-snippet` and `update-snippet` arrived in 1.5.13; `set-fonts` in 1.5.30;
+`get-site-context`, `set-site-context` and `get-context`'s `openBuilders` in 1.5.31. The AI Completion prompt abilities are absent on
 sites installed after AI Completion was deprecated, and no switch brings them back.
 
 | switch | what it allows |
@@ -604,3 +611,31 @@ caption setting is `none`. A shown caption wraps the image in a `<figure>`, whic
 breaks backgrounds and CSS written for the bare image. If you turn it off, keep a
 small visible credit near the photo: Unsplash asks for attribution.
 
+## Rule 10: building, and the person in the builder
+
+`get-design-instructions` → `sections.building` holds the details; these are the
+points agents most often get wrong.
+
+- **One call each.** Palette colours: `brxprod/set-brand-colors` (a dark
+  `surface` colour makes Surfaces 1–3 dark). Fonts: `brxprod/set-fonts`, with no
+  theme-style, schema or font-list lookups first; on an unknown name use a close
+  match it returns.
+- **A graphic you draw** (a made-up logo, icon or mark) never goes in the SVG
+  element's Code source: Bricks shows that as unsigned until a person signs it.
+  Upload it with `bricks/upload-custom-icon` into a custom icon set
+  (`bricks/list-icon-sets`, or `bricks/create-custom-icon-set`), then add an `svg`
+  element with `{"file":{"id":…,"url":…}}` from that answer.
+- **Publishing.** Create templates with status `publish` unless asked for a draft
+  (a draft template never shows). A WordPress draft page or template is published
+  with `brxprod/set-post-status`.
+- **Someone may have the builder open.** Before writing colours, theme styles,
+  variables, global classes or components, check `brxprod/get-context` →
+  `openBuilders`. While a builder there holds unsaved changes to that kind of data,
+  do not write it: their next Save would conflict with yours and one side's work
+  would be lost. Ask them to save first. From plugin 1.5.31 such writes made
+  through MCP, Novamira or the Abilities REST API are refused anyway
+  (`abp_builder_unsaved`): pass the message on, do not work around it.
+- **Look at what you built** when you have a browser (Bricks'
+  `bricks-browser-verify` skill): text that cannot be read on its background,
+  columns squeezed narrow, anything overflowing. Without one, say what you could
+  not check (Rule 8).
