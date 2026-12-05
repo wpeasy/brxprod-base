@@ -16,7 +16,8 @@ site's own framework tokens — Bricks Wireframes or Core Framework.
 
 - WordPress with **Bricks 2.4+**, and **Bricks → AI** (the Bricks Abilities API) enabled
 - **Bricks Productivity** with its abilities on (Settings → AI Tools → WordPress Abilities)
-- **Novamira** (provides the connection)
+- **Novamira** (provides the connection) — or your own MCP server exposing the
+  Bricks and BRXProd abilities plus PHP execution, which you connect yourself
 - A token framework: **Bricks Wireframes** or **Core Framework**
 - A code manager — **Fluent Snippets** recommended (the agent writes and activates snippets in it)
 
@@ -62,7 +63,7 @@ steps are skipped.
 
 | Step | |
 |---|---|
-| **Connect** | Logs in to the site through the Novamira CLI and pins this project to it (see *Site isolation*). |
+| **Connect** | Asks: Novamira CLI or your own MCP. Novamira → logs in to the site and pins this project to it (see *Site isolation*). Own MCP → tells you to add it at project scope, then checks it reaches the right site on the next run. |
 | **Skills** | Checks, then installs or updates, the BRXProd skills (`brxprod`, `brxprod-notes`, `brxprod-feedback`, into the project) and Bricks' skills (the release checkout in `~/.bricks/skills/bricks-skills`, as a Claude Code plugin and Codex symlinks). Skips anything already current. |
 | **Status** | Read-only readiness check — Bricks abilities, BRXProd ability groups, framework, class sets, theme style, code manager, snippets, Style Guide. Every problem comes with the switch to fix it. |
 | **Brief** | Creates `PROJECT_BRIEF.md` for you to fill in. |

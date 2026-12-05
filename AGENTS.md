@@ -380,9 +380,24 @@ effects) and never hand-written carousel JS.
 - Verify on the front end: it initialises, autoplay/marquee motion respects
   reduced motion, and arrows/pagination are keyboard-operable and labelled.
 
-## Connection — Novamira CLI (not MCP)
+## Connection — Novamira CLI, or the user's own MCP
 
-- The site is reached **only** through the `novamira` CLI. The `setup-site`
+The site is reached **one** way, chosen at init (`init-brxprod` step 1):
+
+- **Novamira CLI** (default, set up by `setup-site`) — the rules below.
+- **The user's own MCP server** — connected by the user at **project scope**,
+  never user/global, named after the site; the base doesn't set it up. Call
+  the same abilities through it (wherever this file or a skill says
+  `novamira run <ability>`, call that ability through the MCP). Before any
+  write, confirm it targets this project's site with a read-only home-URL
+  check. Without a PHP-execution ability on it, *Writing CSS* and the
+  design-system extract can't run — tell the user, don't fall back to the
+  abilities' CSS writes. If neither connection is present, stop and run
+  `init-brxprod`.
+
+### Novamira CLI
+
+- The site is reached through the `novamira` CLI. The `setup-site`
   skill sets `NOVAMIRA_HOME` and `NOVAMIRA_SITE` for each agent — Claude Code in
   `.claude/settings.local.json`, Codex in `.codex/config.toml` (Codex applies it
   only when the project is **trusted**). Neither file is committed. They point
@@ -392,9 +407,10 @@ effects) and never hand-written carousel JS.
 - **Never** override `NOVAMIRA_HOME` / `NOVAMIRA_SITE`, pass `--site`, or run
   `novamira auth login` for a different site from here. No permission rule
   stops these — this instruction is the only guard, so ask the user first.
-- If `NOVAMIRA_HOME` / `NOVAMIRA_SITE` are not set, **stop** — do not run
-  `novamira` against the global store. Run `setup-site` (or, in Codex, check the
-  project is trusted so `.codex/config.toml` applies).
+- If `NOVAMIRA_HOME` / `NOVAMIRA_SITE` are not set (and the project doesn't use
+  its own MCP), **stop** — do not run `novamira` against the global store. Run
+  `setup-site` (or, in Codex, check the project is trusted so
+  `.codex/config.toml` applies).
 - Health check: `novamira doctor --json`.
 - **Run every `novamira` command on its own** — one command per shell call,
   from the project root: no `cd … &&`, no pipes (`| python3`, `| jq`), no

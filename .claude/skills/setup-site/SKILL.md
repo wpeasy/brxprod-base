@@ -5,6 +5,9 @@ description: Connect this project (a copy of the BRXProd base project) to its on
 
 # /setup-site <site-url>
 
+Novamira connections only. A project on the user's own MCP server skips this
+skill (`init-brxprod` step 1).
+
 Gives this project its own Novamira profile store containing exactly one site,
 and pins it. Every `novamira` command run from this project then reaches only
 that site; another site's login cannot be seen from here, and this site cannot be

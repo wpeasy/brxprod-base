@@ -22,11 +22,34 @@ Run the steps in order. Report progress in one line per step.
 - **Read `CLAUDE.md` and `AGENTS.md` in full** if they are not already in your
   context, and follow them for everything after. Do no other work first.
 
-## 1. Connect
+## 1. Connect — Novamira or your own MCP
 
-If `NOVAMIRA_HOME` / `NOVAMIRA_SITE` are not set, or `novamira doctor --json`
-fails on the profile, run the **setup-site** skill (with the URL argument if
-given; otherwise ask for it). Otherwise skip.
+Skip the question when the project is already connected: `NOVAMIRA_HOME` /
+`NOVAMIRA_SITE` are set (Novamira), or a project-scoped MCP server for this
+site is connected and exposes the Bricks abilities (own MCP). Otherwise **ask
+the user** how the agent reaches the site:
+
+- **Novamira CLI** (recommended — set up here) → run the **setup-site** skill
+  (with the URL argument if given; otherwise ask for it). Also run it when
+  `novamira doctor --json` fails on the profile.
+- **Your own MCP** → don't set anything up. Tell the user to connect their MCP
+  server to **this project only** — never user/global scope — and named after
+  the site:
+  - Claude Code: `claude mcp add <site-name> -s local -- …` run in this
+    folder, or a `.mcp.json` (`-s project`) with secrets as `${ENV_VAR}`;
+  - Codex: an `[mcp_servers.<site-name>]` entry in `.codex/config.toml`;
+
+  then **start a new session** in this folder and re-run `/init-brxprod`. The
+  server must expose the Bricks (`bricks/*`) and BRXProd (`brxprod/*`)
+  abilities, and a PHP-execution ability (`novamira/execute-php` or
+  equivalent) for CSS writes and the design-system extract. On the re-run,
+  confirm it targets the intended site (a read-only home-URL check) before any
+  other step. Stop here until it's connected.
+
+With your own MCP, every later `novamira run <ability> …` in this skill means
+calling that same ability through the MCP, and step 3's `status.py` (which
+needs the CLI) is replaced by the same checks by hand: list the abilities,
+call `brxprod/get-context`, and report PASS / WARN / FAIL as below.
 
 ## 2. Skills
 
