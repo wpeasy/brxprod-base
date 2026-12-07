@@ -17,7 +17,8 @@ there.
 - **New project:** copy this base's files into a new folder, then run
   `brx-start` (with the site URL, if there is one). It runs the phases in
   order — `brx-setup` (connect, inspect) → `brx-brief` (what we're building) →
-  optionally `brx-mood` (mood board) → `brx-design` → `brx-plan` — and resumes from `PROJECT_BRIEF.md` › *Progress*.
+  optionally `brx-mood` (mood board) → `brx-design` → `brx-plan` → optionally `brx-mockup` — and resumes from
+  `PROJECT_BRIEF.md` › *Progress*.
 - **This site's facts and tokens:** [DESIGN_SYSTEM.md](DESIGN_SYSTEM.md), generated
   by the `design-system` skill. **Read it before writing any CSS or naming any token** —
   resolve every concept ("spacing M", "section padding", "brand colour") through
@@ -452,7 +453,9 @@ enqueue assets. Stored as a snippet and activated per the rule above.
   - optional `brx-mood` — a local mood board refined by feedback; "#14" or a
     pasted board ID means that component (`mood/moodboard.html`);
   3. `brx-design` — keep, adjust or replace the design system;
-  4. `brx-plan` — build plan, motion, special instructions, Site context.
+  4. `brx-plan` — build plan, motion, special instructions, Site context;
+  - optional `brx-mockup` — local HTML pages on the site's real CSS, approved
+    before building (`mockup/`).
 - `design-system` — (re)generate `DESIGN_SYSTEM.md`.
 - **Bricks skills first** (`bricks-start-here` and the task's Bricks skill) for
   all Bricks work — from the `~/.bricks/skills/bricks-skills` release checkout,

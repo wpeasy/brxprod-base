@@ -1,6 +1,7 @@
-// Mood board review tools. Local only (localhost); annotation, never part of the design.
+// Review tools for mood boards (brx-mood) and page mock-ups (brx-mockup). Local only (localhost); never part of the design.
 //   1. A small number on every element that carries data-ref="N" (written into the board by scripts/number.mjs, so numbers never move).
-//   2. An "Inspect" switch: hover outlines an element, click copies its ID, e.g. `slide 7 › div.mini › div.card[#14] › h3`.
+//   2. An "Inspect" switch: hover outlines an element, click copies its ID, e.g. `slide 7 › div.mini › div.card[#14] › h3`
+//      on a board, or `home.html › main › section.hero › h1.hero__title` on a mock-up.
 //      Alt+Shift+I toggles, Esc turns it off, ArrowUp / ArrowDown selects the parent / first child, Enter copies.
 // ?refs=off hides both (used when printing or screenshotting a clean board).
 (() => {
@@ -58,14 +59,17 @@
 
   const segment = (el) => {
     if (el.matches('.page')) return `slide ${[...document.querySelectorAll('.page')].indexOf(el) + 1}`;
-    const cls = el.classList[0] ? `.${el.classList[0]}` : '';
+    // name by the element's own (BEM) class, not Bricks' or a utility's
+    const own = (node) => [...node.classList].find((c) => !/^(brxe-|brxp-|bricks-|is-|has-)/.test(c)) || '';
+    const cls = own(el) ? `.${own(el)}` : '';
     if (el.dataset.ref) return `${el.localName}${cls}[#${el.dataset.ref}]`;
-    const same = [...el.parentElement.children].filter((s) => s.localName === el.localName && s.classList[0] === el.classList[0]);
+    const same = [...el.parentElement.children].filter((s) => s.localName === el.localName && own(s) === own(el));
     return `${el.localName}${cls}${same.length > 1 ? `[${same.indexOf(el) + 1}]` : ''}`;
   };
   const idOf = (el) => {
     const parts = [];
     for (let e = el; e && e !== document.body; e = e.parentElement) parts.unshift(segment(e));
+    if (!el.closest('.page')) parts.unshift(location.pathname.split('/').pop() || 'index.html');
     return parts.join(' › ');
   };
 

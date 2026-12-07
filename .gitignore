@@ -6,12 +6,13 @@
 # Scratch input for `novamira --input @file`
 .claude/tmp/
 
-# Per-site files (/design-system, /brx-brief, /brx-mood).
+# Per-site files (/design-system, /brx-brief, /brx-mood, /brx-mockup).
 # In a SITE project made from this template, delete these lines so they
 # are committed alongside the site's other notes.
 /DESIGN_SYSTEM.md
 /PROJECT_BRIEF.md
 /inspiration/
 /mood/
+/mockup/
 
 .DS_Store

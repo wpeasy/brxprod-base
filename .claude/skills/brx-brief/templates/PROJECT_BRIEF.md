@@ -16,6 +16,7 @@
 - [ ] Mood board (`/brx-mood`, optional)
 - [ ] Design (`/brx-design`)
 - [ ] Plan (`/brx-plan`)
+- [ ] Mock-up (`/brx-mockup`, optional)
 
 ## Project type
 

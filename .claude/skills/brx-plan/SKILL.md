@@ -74,4 +74,5 @@ AI on the site. `PROJECT_BRIEF.md` stays the full copy.
    (needs BRXProd 1.5.31+ and the **Edit Site context** switch). If it isn't
    available, say which switch, or give the user the text to paste.
 
-Tick **Plan** in *Progress* and report: **ready to build**, or blocked by what.
+Tick **Plan** in *Progress* and report: **ready to build**, or blocked by what. When ready, ask whether to mock
+up pages locally first (`brx-mockup`, optional) or build straight into Bricks.

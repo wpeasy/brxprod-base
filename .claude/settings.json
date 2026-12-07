@@ -8,7 +8,9 @@
       "Bash(python3 .claude/skills/brx-setup/scripts/status.py)",
       "Bash(python3 .claude/skills/brx-setup/scripts/status.py --json)",
       "Bash(node .claude/skills/brx-mood/scripts/number.mjs:*)",
-      "Bash(node .claude/skills/brx-mood/scripts/contrast.mjs:*)"
+      "Bash(node .claude/skills/brx-mood/scripts/contrast.mjs:*)",
+      "Bash(node .claude/skills/brx-mockup/scripts/pull-site.mjs:*)",
+      "Bash(node .claude/skills/brx-mockup/scripts/check.mjs:*)"
     ]
   }
 }

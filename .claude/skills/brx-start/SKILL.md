@@ -1,12 +1,12 @@
 ---
 name: brx-start
-description: Entry point for a BRXProd project — works out which phase the project is at and runs the next one (brx-setup, brx-brief, optionally brx-mood, brx-design, brx-plan). Use when the user runs `/brx-start`, starts a new project from the base, asks what to do next, or asks whether the project is ready to build on.
+description: Entry point for a BRXProd project — works out which phase the project is at and runs the next one (brx-setup, brx-brief, optionally brx-mood, brx-design, brx-plan, optionally brx-mockup). Use when the user runs `/brx-start`, starts a new project from the base, asks what to do next, or asks whether the project is ready to build on.
 ---
 
 # /brx-start [site-url]
 
-Four phases take a project from nothing to ready to build, with an optional
-mood board between the brief and the design. Each is its own skill; this one
+Four phases take a project from nothing to ready to build, with two
+optional steps: a mood board before the design and page mock-ups after the plan. Each is its own skill; this one
 only picks the next.
 
 | Phase | Skill | Done when |
@@ -16,6 +16,7 @@ only picks the next.
 | Optional: mood board | `brx-mood` | the user approves the board, or skips it |
 | 3. Design | `brx-design` | the user approves the applied design system |
 | 4. Plan | `brx-plan` | the user approves the build plan; Site context written |
+| Optional: mock-ups | `brx-mockup` | the user approves the pages, or skips it |
 
 1. **Check the working directory is the project root** (`AGENTS.md` and
    `CLAUDE.md` are in it) and read both if they aren't in context. If the
@@ -27,9 +28,16 @@ only picks the next.
    there is a site.
 4. Run the first phase not ticked, in the order above. When it finishes, say
    what comes next and ask whether to carry on.
+   **Deferred design:** if *Design* is unticked and `PROJECT_BRIEF.md` ›
+   *Colour scheme* is marked `Deferred`, pass over it to `brx-plan` and what
+   follows. Say each time that the design is still outstanding (`/brx-design`
+   when ready); leave it unticked.
 5. **Mood board:** after the brief, offer it **once**. Declined → tick it as
    `- [x] Mood board — skipped` and go to `brx-design`. Never offer it again
    unprompted; the user can run `/brx-mood` at any time.
+6. **Mock-ups:** after the plan, ask **once**: mock up pages locally first, or
+   build straight into Bricks? Straight to Bricks → tick it as
+   `- [x] Mock-up — skipped`.
 
-All phases ticked → say the project is ready to build, and run
+All phases ticked (a deferred design aside) → say the project is ready to build, and run
 `brx-setup` step 3 only if the user wants the site re-checked.

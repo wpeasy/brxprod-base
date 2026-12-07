@@ -1,0 +1,305 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BRXProd base — project flow</title>
+<style>
+:root{
+  --bg:#f6f7f9; --panel:#fff; --ink:#1b2130; --soft:#5a6377; --line:#c3cad8;
+  --step:#2f5bd0; --step-bg:#fff;
+  --ask:#9a5b00; --ask-bg:#fff5df; --ask-line:#e0a93e;
+  --opt:#6b3fb5; --opt-bg:#f6f1fd;
+  --stop:#a8261c; --stop-bg:#fdeeec;
+  --done:#1c7a46; --done-bg:#e9f7ef;
+}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#12151c; --panel:#1a1f29; --ink:#e8ebf2; --soft:#a4adc0; --line:#3b4456;
+  --step:#7da2ff; --step-bg:#1f2531;
+  --ask:#ffc766; --ask-bg:#2e2616; --ask-line:#8a6a2a;
+  --opt:#c3a2ff; --opt-bg:#251f34;
+  --stop:#ff9d94; --stop-bg:#331d1c;
+  --done:#72d6a0; --done-bg:#16291f;
+}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif}
+.wrap{max-width:1040px;margin:0 auto;padding:32px 20px 64px}
+h1{margin:0 0 6px;font-size:28px}
+h2{margin:0;font-size:19px}
+p{margin:0}
+code{font:0.9em ui-monospace,Menlo,monospace}
+.lead{color:var(--soft)}
+a{color:inherit}
+
+.legend,.overview{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:16px}
+.legend span{padding:3px 10px;border-radius:6px;border:1.5px solid var(--line);font-size:13px;background:var(--step-bg)}
+.legend .k-ask{background:var(--ask-bg);border-color:var(--ask-line)}
+.legend .k-opt{background:var(--opt-bg);border:1.5px dashed var(--opt)}
+.legend .k-stop{background:var(--stop-bg);border-color:var(--stop)}
+.legend .k-done{background:var(--done-bg);border-color:var(--done)}
+.overview a{text-decoration:none;padding:6px 12px;border-radius:999px;border:1.5px solid var(--step);background:var(--panel);font-size:13px;font-weight:600}
+.overview a.o{border:1.5px dashed var(--opt)}
+.overview i{color:var(--soft);font-style:normal}
+
+.phase{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px;scroll-margin-top:12px}
+.phase.optional{border:2px dashed var(--opt)}
+.phase>header{display:flex;flex-wrap:wrap;gap:10px;align-items:baseline;margin-bottom:16px}
+.tag{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--step)}
+.optional .tag{color:var(--opt)}
+.writes{margin-left:auto;font-size:12.5px;color:var(--soft)}
+
+.flow{display:flex;flex-direction:column;align-items:center}
+.box{width:100%;max-width:560px;background:var(--step-bg);border:1.5px solid var(--step);border-radius:10px;padding:10px 14px;text-align:center}
+.box small{display:block;color:var(--soft);font-size:13px;margin-top:2px}
+.ask{background:var(--ask-bg);border-color:var(--ask-line);border-radius:999px;padding:10px 28px;font-weight:600}
+.ask::before{content:"◆ ";color:var(--ask)}
+.ask small{font-weight:400}
+.stop{background:var(--stop-bg);border-color:var(--stop)}
+.done{background:var(--done-bg);border-color:var(--done)}
+.opt{background:var(--opt-bg);border:1.5px dashed var(--opt)}
+.arrow{width:2px;height:22px;background:var(--line);position:relative;flex:none;margin-bottom:6px}
+.arrow::after{content:"";position:absolute;left:-4px;bottom:-6px;border:5px solid transparent;border-top:6px solid var(--line);border-bottom:0}
+
+.branches{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;width:100%;margin-top:10px}
+.branch{display:flex;flex-direction:column;align-items:center;border-top:3px solid var(--ask-line);padding-top:8px}
+.branch>b{font-size:13px;color:var(--ask);margin-bottom:8px;text-align:center}
+.branch .box{font-size:14px}
+.loop{font-size:13px;color:var(--soft);margin-top:6px;text-align:center}
+.loop::before{content:"↻ "}
+.note::before{content:"⚠ "}
+.between{display:flex;justify-content:center;padding:6px 0 0}
+.between .arrow{height:30px}
+
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;vertical-align:top;padding:8px 10px;border-bottom:1px solid var(--line)}
+th{color:var(--soft);font-weight:600}
+.scroll{overflow-x:auto}
+ul{margin:0;padding-left:20px}
+@media print{.overview{display:none}.phase{break-inside:avoid-page}}
+</style>
+</head>
+<body>
+<main class="wrap">
+
+<h1>BRXProd base — project flow</h1>
+<p class="lead">From an empty folder to a built Bricks site: every step, the decisions along the way, and where each answer leads.</p>
+
+<nav class="overview" aria-label="Phases">
+  <a href="#start">Start</a><i>→</i>
+  <a href="#setup">1 Setup</a><i>→</i>
+  <a href="#brief">2 Brief</a><i>→</i>
+  <a class="o" href="#mood">Mood board</a><i>→</i>
+  <a href="#design">3 Design</a><i>→</i>
+  <a href="#plan">4 Plan</a><i>→</i>
+  <a class="o" href="#mockup">Mock-up</a><i>→</i>
+  <a href="#build">Build</a>
+</nav>
+<div class="legend">
+  <span>Step</span><span class="k-ask">◆ Decision</span><span class="k-opt">Optional</span><span class="k-stop">Stop / blocked</span><span class="k-done">Phase complete</span>
+</div>
+
+<div class="between"><div class="arrow"></div></div>
+
+<!-- START -->
+<section class="phase" id="start">
+  <header><span class="tag">Start</span><h2><code>/brx-start [site URL]</code></h2></header>
+  <div class="flow">
+    <div class="box">Copy the base into a new project folder and start a session <em>in that folder</em></div><div class="arrow"></div>
+    <div class="box ask">Is the session in the project root?</div>
+    <div class="branches">
+      <div class="branch"><b>No</b><div class="box stop">Stop. Start a new session in the project folder.</div></div>
+      <div class="branch"><b>Yes</b><div class="box">Read <code>PROJECT_BRIEF.md</code> › Progress and run the first phase not ticked<small>This is also how a project resumes later</small></div></div>
+    </div>
+    <div class="arrow"></div>
+    <div class="box ask">Is there a site yet?<small>A connection or a URL</small></div>
+    <div class="branches">
+      <div class="branch"><b>Yes</b><div class="box">Go to <a href="#setup">1 Setup</a></div></div>
+      <div class="branch"><b>No — write the brief first</b><div class="box">Go to <a href="#brief">2 Brief</a> (and the mood board if wanted)<small>Run Setup when the site exists, before Design</small></div></div>
+    </div>
+  </div>
+</section>
+<div class="between"><div class="arrow"></div></div>
+
+<!-- SETUP -->
+<section class="phase" id="setup">
+  <header><span class="tag">Phase 1</span><h2>Connect and inspect <code>/brx-setup</code></h2><span class="writes">Writes: DESIGN_SYSTEM.md, Site snapshot · Site: read only unless you approve</span></header>
+  <div class="flow">
+    <div class="box ask">How does the agent reach the site?<small>Skipped if already connected</small></div>
+    <div class="branches">
+      <div class="branch"><b>Novamira CLI (recommended)</b><div class="box">Set up here, with a profile store for this project only</div></div>
+      <div class="branch"><b>Your own MCP server</b><div class="box">You connect it at project scope<small>Then start a new session and run setup again</small></div></div>
+    </div>
+    <div class="arrow"></div>
+    <div class="box">Install or update the BRXProd and Bricks skills<small>If anything changed, a new chat is needed to load it</small></div><div class="arrow"></div>
+    <div class="box ask">Site status check</div>
+    <div class="branches">
+      <div class="branch"><b>FAIL lines</b><div class="box stop">Building is blocked. The site owner turns on the named switches, then re-run.</div></div>
+      <div class="branch"><b>WARN lines</b><div class="box">Not blocking. The agent offers to fix them (snippets, Style Guide).</div></div>
+      <div class="branch"><b>All PASS</b><div class="box">Continue</div></div>
+    </div>
+    <div class="arrow"></div>
+    <div class="box">Inspect: framework and tokens, Site context, existing pages, templates and menus</div><div class="arrow"></div>
+    <div class="box done">Setup ticked</div>
+  </div>
+</section>
+<div class="between"><div class="arrow"></div></div>
+
+<!-- BRIEF -->
+<section class="phase" id="brief">
+  <header><span class="tag">Phase 2</span><h2>Discover <code>/brx-brief</code></h2><span class="writes">Writes: PROJECT_BRIEF.md, inspiration/ · Site: nothing</span></header>
+  <div class="flow">
+    <div class="box ask">Demo client or real client?</div>
+    <div class="branches">
+      <div class="branch"><b>Demo</b><div class="box">Short questions; the agent invents consistent, marked placeholder content<small>Reserved contact details, stock images</small></div></div>
+      <div class="branch"><b>Real</b><div class="box">Fuller questions; nothing is invented<small>Gaps stay <code>_TODO_</code> and are listed under "Needed from the client"</small></div></div>
+    </div>
+    <div class="arrow"></div>
+    <div class="box ask">New site or existing site?</div>
+    <div class="branches">
+      <div class="branch"><b>New</b><div class="box">Plan everything</div></div>
+      <div class="branch"><b>Existing</b><div class="box">Record what changes and what must not</div></div>
+    </div>
+    <div class="arrow"></div>
+    <div class="box ask">What design material is supplied?</div>
+    <div class="branches">
+      <div class="branch"><b>Brief, mood board, mockups, Figma / paper.design</b><div class="box"><strong>High fidelity</strong> — the build must match it</div></div>
+      <div class="branch"><b>Other websites, loose images</b><div class="box"><strong>Inspiration</strong> — take the feel, make our own layouts</div></div>
+      <div class="branch"><b>Nothing</b><div class="box"><strong>Agent proposes</strong> two or three directions in Design</div></div>
+    </div>
+    <div class="arrow"></div>
+    <div class="box">Pre-fill from documents and Site context, then ask only about the gaps</div><div class="arrow"></div>
+    <div class="box ask">Do you approve the brief?</div>
+    <div class="loop">No: correct it and ask again</div><div class="arrow"></div>
+    <div class="box done">Brief ticked</div>
+  </div>
+</section>
+<div class="between"><div class="arrow"></div></div>
+
+<!-- MOOD -->
+<section class="phase optional" id="mood">
+  <header><span class="tag">Optional</span><h2>Mood board <code>/brx-mood</code></h2><span class="writes">Writes: mood/, PROJECT_BRIEF.md · Site: never</span></header>
+  <div class="flow">
+    <div class="box ask">Do you want a mood board?<small>Offered once; you can run <code>/brx-mood</code> any time</small></div>
+    <div class="branches">
+      <div class="branch"><b>No</b><div class="box">Marked skipped → go to <a href="#design">3 Design</a></div></div>
+      <div class="branch"><b>Yes</b>
+        <div class="box ask">Starting point?<small>Original · Corporate · Creative · Backgrounds · Textures · Fresh</small></div><div class="arrow"></div>
+        <div class="box opt">Build the board locally for this client<small>If the site's design is being kept, the board shows that design</small></div><div class="arrow"></div>
+        <div class="box opt">Review in the browser; give feedback by number (#14) or with Inspect</div>
+        <div class="loop">Revise until approved (PDF only if asked)</div><div class="arrow"></div>
+        <div class="box done">Colours, type, scales and shapes recorded in the brief as High fidelity</div>
+      </div>
+    </div>
+  </div>
+</section>
+<div class="between"><div class="arrow"></div></div>
+
+<!-- DESIGN -->
+<section class="phase" id="design">
+  <header><span class="tag">Phase 3</span><h2>Design system <code>/brx-design</code></h2><span class="writes">Writes: theme, palette, fonts on the site; DESIGN_SYSTEM.md</span></header>
+  <div class="flow">
+    <div class="box">Show what the site has now</div><div class="arrow"></div>
+    <div class="box ask">What happens to it?</div>
+    <div class="branches">
+      <div class="branch"><b>Keep</b><div class="box">Change nothing → straight to confirm</div></div>
+      <div class="branch"><b>Adjust the brand (usual)</b><div class="box">Colours, fonts, shapes; framework scales stay</div></div>
+      <div class="branch"><b>Set it all</b><div class="box">Colours, type, spacing, buttons</div></div>
+    </div>
+    <div class="loop note">Changing a site that already has content repaints its pages, so a clear yes is needed first</div>
+    <div class="arrow"></div>
+    <div class="box ask">Where does the proposal come from?<small>For Adjust or Set it all</small></div>
+    <div class="branches">
+      <div class="branch"><b>Approved mood board</b><div class="box">The board <em>is</em> the proposal, mapped to the site's tokens</div></div>
+      <div class="branch"><b>Design material</b><div class="box">High: take its values<br>Inspiration: take the feel</div></div>
+      <div class="branch"><b>Nothing</b><div class="box">Two or three directions; you pick</div></div>
+    </div>
+    <div class="arrow"></div>
+    <div class="box ask">Approve the proposal?</div>
+    <div class="branches">
+      <div class="branch"><b>Approve</b><div class="box">Apply colours, fonts, scales and button shape; regenerate DESIGN_SYSTEM.md; you check the Style Guide</div><div class="arrow"></div><div class="box done">Design ticked</div></div>
+      <div class="branch"><b>Change it</b><div class="box">Revise and show again</div></div>
+      <div class="branch"><b>Decide later</b><div class="box">Colour scheme marked Deferred; phase left unticked<small><code>/brx-start</code> moves on to the plan and reminds you it is outstanding</small></div></div>
+    </div>
+  </div>
+</section>
+<div class="between"><div class="arrow"></div></div>
+
+<!-- PLAN -->
+<section class="phase" id="plan">
+  <header><span class="tag">Phase 4</span><h2>Build plan <code>/brx-plan</code></h2><span class="writes">Writes: Build plan; Site context on the site</span></header>
+  <div class="flow">
+    <div class="box">Draft pages and sections, header and footer, menus, data, forms, images, build order</div><div class="arrow"></div>
+    <div class="box ask">Which motion system?<small>Skipped if already recorded</small></div>
+    <div class="branches">
+      <div class="branch"><b>GSAP</b><div class="box">Install and activate BRXProd's GSAP loader</div></div>
+      <div class="branch"><b>Bricks Interactions</b><div class="box">Offer the animation snippets; no GSAP</div></div>
+    </div>
+    <div class="arrow"></div>
+    <div class="box">Ask once for special instructions</div><div class="arrow"></div>
+    <div class="box ask">Approve the plan and the Site context text?</div>
+    <div class="loop">No: revise and show again</div><div class="arrow"></div>
+    <div class="box">Write the Site context<small>If the switch is off: you turn it on, or paste the text yourself</small></div><div class="arrow"></div>
+    <div class="box done">Plan ticked — ready to build</div>
+  </div>
+</section>
+<div class="between"><div class="arrow"></div></div>
+
+<!-- MOCKUP -->
+<section class="phase optional" id="mockup">
+  <header><span class="tag">Optional</span><h2>Page mock-ups <code>/brx-mockup</code></h2><span class="writes">Writes: mockup/ only, until you approve</span></header>
+  <div class="flow">
+    <div class="box ask">Mock up first, or build straight into Bricks?<small>Asked once</small></div>
+    <div class="branches">
+      <div class="branch"><b>Straight into Bricks</b><div class="box">Marked skipped → go to <a href="#build">Build</a></div></div>
+      <div class="branch"><b>Mock up first</b>
+        <div class="box opt">Copy the site's public CSS, fonts, header and footer<small>Behind a login or maintenance screen this can't work</small></div><div class="arrow"></div>
+        <div class="box opt">Build the chosen pages as local HTML; run the rules check</div><div class="arrow"></div>
+        <div class="box opt">Review in the browser; give feedback with Inspect</div>
+        <div class="loop">Revise until approved</div><div class="arrow"></div>
+        <div class="box ask">Build now?</div>
+        <div class="loop note">Not yet: the mock-up stays in mockup/ until you ask</div><div class="arrow"></div>
+        <div class="box done">Build from the mock-up, compare side by side, tick Mock-up</div>
+      </div>
+    </div>
+  </div>
+</section>
+<div class="between"><div class="arrow"></div></div>
+
+<!-- BUILD -->
+<section class="phase" id="build">
+  <header><span class="tag">Build</span><h2>Build in Bricks</h2><span class="writes">No command: just ask. Rules come from AGENTS.md</span></header>
+  <div class="flow">
+    <div class="box">Header and footer templates, then home, then the other pages</div>
+    <div class="loop">You confirm display conditions before a header or footer goes site-wide</div><div class="arrow"></div>
+    <div class="box">Element trees with Bricks abilities (never HTML import); class CSS written through PHP and read back</div><div class="arrow"></div>
+    <div class="box ask">Which navigation?</div>
+    <div class="branches">
+      <div class="branch"><b>Ordinary links (default)</b><div class="box">Nav Menu bound to a WordPress menu</div></div>
+      <div class="branch"><b>Designed UI in the bar or drawer</b><div class="box">Nav (Nestable); links are edited in Bricks</div></div>
+    </div>
+    <div class="arrow"></div>
+    <div class="box">Render check, then compare with the design or mood board and fix differences</div><div class="arrow"></div>
+    <div class="box done">New page: a "Review new page" feedback item is logged, if feedback is enabled</div>
+  </div>
+</section>
+
+<div class="between"><div class="arrow"></div></div>
+<section class="phase">
+  <header><h2>Going back later</h2></header>
+  <div class="scroll">
+  <table>
+    <tr><th>You want to</th><th>Run</th></tr>
+    <tr><td>Carry on where you left off, or ask what's next</td><td><code>/brx-start</code></td></tr>
+    <tr><td>Re-check or reconnect the site</td><td><code>/brx-setup</code> (safe to repeat)</td></tr>
+    <tr><td>Change colours, fonts or scales</td><td><code>/brx-design</code></td></tr>
+    <tr><td>Refresh the token list after a site change</td><td><code>/design-system</code></td></tr>
+    <tr><td>Update the plan or the Site context</td><td><code>/brx-plan</code></td></tr>
+    <tr><td>Add a mood board or mock-up you skipped</td><td><code>/brx-mood</code>, <code>/brx-mockup</code></td></tr>
+  </table>
+  </div>
+  <p class="loop">In Codex, use <code>$brx-start</code> and so on.</p>
+</section>
+
+</main>
+</body>
+</html>
