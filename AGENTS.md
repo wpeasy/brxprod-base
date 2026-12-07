@@ -149,7 +149,10 @@ import, and the `brxprod` skill's pointer to it.
   ([standards/html.md](standards/html.md) › Images);
 - **read every CSS write back and compare** ([css-writes.md](standards/css-writes.md) › 4);
 - verify with `bricks/render-elements` (and `brxprod/render-frontend-html` for
-  content inside nestable elements).
+  content inside nestable elements — it needs an `elementId` and reads only a
+  post's content area, so check header / footer templates with
+  `bricks/render-elements` and the template's post id), and check the page
+  really renders with Bricks (*Known issues* › render mode).
 
 **Never use or suggest Bricks Wireframes templates** — the remote template
 library (`bricks/list-remote-templates` / `bricks/insert-remote-template`,
@@ -218,7 +221,11 @@ a page:
   CSS ([standards/css.md](standards/css.md) › BRXProd CSS Patterns);
 - display conditions decide where a template appears site-wide — **confirm
   with the user before setting them** (e.g. entire website), since that
-  changes every page; until then leave them unset and say so.
+  changes every page; until then leave them unset and say so. **Unset does
+  not mean hidden** (seen on Bricks 2.4.2): when no other header/footer
+  template matches, Bricks falls back to a condition-less one, so a published
+  one can appear on every page at once. Say so when you create one, or keep it
+  a draft if it must stay off the site.
 
 ### Navigation
 
@@ -413,6 +420,17 @@ enqueue assets. Stored as a snippet and activated per the rule above.
   (`create-post`, `set-page-elements`…), so the nested-block
   `bemAction: "skip"` marker can't be written that way. Leave it out, say so,
   and set it in the builder if BRXProd's BEM tool will be run on the page.
+
+- **Render mode** (seen on 2.4.2): a page can hold valid Bricks data and still
+  show WordPress content when it is set to *Rendered with WordPress*
+  (`_bricks_editor_mode`). Writing the tree or saving in the builder doesn't
+  change it. After writing a page, look for its `h1` in the live HTML; if
+  missing, ask the user to pick **Render with Bricks** in the admin bar on the
+  page's WordPress edit screen. Don't write that meta yourself.
+- **Deleting a global class** (`bricks/delete-global-class`) needs the class's
+  `itemOwnership`, the store's `lockOwnership` (both from
+  `bricks/list-global-classes`) and `allowOrphans: true`, even when unused —
+  confirm it is unused first.
 
 ### BRXProd plugin (not site faults)
 

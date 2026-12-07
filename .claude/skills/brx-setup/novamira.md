@@ -17,6 +17,11 @@ only time that is allowed (AGENTS.md › Connection).
 - **CLI** — `command -v novamira`. If missing, tell the user and offer the
   official installer (`curl -fsSL https://raw.githubusercontent.com/use-novamira/novamira-cli/main/install.sh | env NOVAMIRA_AGENT='claude-code' sh`);
   run it only with their go-ahead.
+- **Site OAuth** — `curl -s <site-url>.well-known/oauth-authorization-server`
+  (keep any subdirectory) must return JSON with an `authorization_endpoint`.
+  A 404 means login will fail with `server_unsupported`: tell the user to
+  update the site's Novamira plugin and switch on its CLI / OAuth access (or
+  to use their own MCP). Don't try another login route yourself.
 - **Existing connection** — read `.claude/settings.local.json` and list
   `.claude/novamira/`. If a profile already exists:
   - same site → this is a reconnect; skip to step 2 (re-login) only if

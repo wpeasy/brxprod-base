@@ -66,6 +66,9 @@ Images: the site's media library first, then stock
 **Real client:** also ask business facts, products or services and prices,
 people, contact details, proof (testimonials, awards, stats), existing
 branding, content sources, legal or accessibility requirements, deadline.
+**Never pass stock photos off as the client's own** premises, products,
+listings or team: until real photos arrive use labelled placeholders, with alt
+text saying so.
 **Never invent any of these** — leave `_TODO_` and list each under *Needed from
 the client*.
 
