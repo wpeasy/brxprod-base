@@ -1,0 +1,283 @@
+<!doctype html>
+<!--
+  MOOD BOARD TEMPLATE for /brxp-mood. Copy to mood/moodboard.html (1280x720 slides).
+  Fill every double-brace placeholder from the brief and the design material; delete what was not supplied rather than inventing
+  it (a demo client may be invented: see the brief). Delete the AGENT comments when done; no double braces may remain.
+  Do not write an HTML comment inside another comment.
+  Colours: set the CSS variables below (hex). --c1 to --c6 are the raw brand colours in swatch order; --primary, --secondary,
+  --tertiary are the button and accent colours. --bg, --fg, --card, --card-2, --muted follow the DEFAULT theme; --alt-* are the
+  other theme (delete slide 8 unless the client asked for a second theme).
+  Paths are relative to mood/: assets/... (logos in assets/logo/, photos in assets/photos/).
+  Fonts: link the Google Fonts stylesheet in the head; a non-Google font needs the client's licence.
+  Numbers: do not type data-ref yourself. Run scripts/number.mjs; add the board's own component classes to <body data-kinds data-kinds="card cd btn field mini ledger lockup grade rule pill">.
+-->
+<html lang="{{LANG}}">
+<head>
+<meta charset="utf-8">
+<title>{{CLIENT_NAME}} mood board</title>
+<!-- AGENT: link the Google Fonts stylesheet for the chosen fonts here -->
+<!-- INTERFACE MOCK-UPS (.mini): draw them at the real pixel sizes the site will have wherever the slide has room. -->
+<style>
+@page { size: 1280px 720px; margin: 0; }
+:root{
+  /* brand colours */
+  --c1:{{HEX_1}};--c2:{{HEX_2}};--c3:{{HEX_3}};--c4:{{HEX_4}};--c5:{{HEX_5}};--c6:{{HEX_6}};
+  /* button and accent colours, also used as TEXT on the default background: each must pass AA there (use a deeper partner if the raw brand colour fails) */
+  --primary:{{PRIMARY_HEX}};--secondary:{{SECONDARY_HEX}};--tertiary:{{TERTIARY_HEX}};
+  /* accent colours that pass AA as TEXT (measured with scripts/contrast.mjs): --accent on the default background, --accent-alt and --secondary-alt on the alternate one */
+  --accent:{{ACCENT_TEXT_HEX}};--accent-alt:{{ACCENT_ALT_HEX}};--secondary-alt:{{SECONDARY_ALT_HEX}};
+  /* default theme */
+  --bg:{{BG_HEX}};--fg:{{FG_HEX}};--card:{{CARD_HEX}};--card-2:{{CARD2_HEX}};--muted:{{MUTED_HEX}};--line:{{LINE_HEX}};--on-primary:{{ON_PRIMARY_HEX}};
+  /* alternate theme */
+  --alt-bg:{{ALT_BG_HEX}};--alt-fg:{{ALT_FG_HEX}};--alt-card:{{ALT_CARD_HEX}};--alt-muted:{{ALT_MUTED_HEX}};--alt-line:{{ALT_LINE_HEX}};
+  --head:"{{HEADING_FONT}}",{{HEADING_FALLBACK}};--body:"{{BODY_FONT}}",{{BODY_FALLBACK}};--mono:"{{MONO_FONT}}",ui-monospace,Menlo,monospace}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:17px;line-height:1.45}
+.page{width:1280px;height:720px;position:relative;overflow:hidden;break-after:page;page-break-after:always;padding:56px 64px;background:var(--bg)}
+.page--alt{background:var(--alt-bg);color:var(--alt-fg)}
+.kicker{font-family:var(--mono);font-weight:500;font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:var(--accent)}
+.page--alt .kicker{color:var(--accent-alt)}
+h1,h2,h3{font-family:var(--head);font-weight:800;text-transform:{{HEADING_CASE}};line-height:.98;letter-spacing:.01em}
+h2{font-size:60px;margin:8px 0 24px}h3{font-size:28px;margin-bottom:8px}
+p{max-width:62ch}.mono{font-family:var(--mono);font-weight:500}
+.foot{position:absolute;left:64px;right:64px;bottom:26px;display:flex;justify-content:space-between;font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.page--alt .foot{color:var(--alt-muted)}
+.cols{display:grid;gap:28px}.c2{grid-template-columns:1fr 1fr}.c3{grid-template-columns:repeat(3,1fr)}.c4{grid-template-columns:repeat(4,1fr)}
+.card{background:var(--card);border-radius:14px;padding:22px}.page--alt .card{background:var(--alt-card)}
+.pill{display:inline-block;font-family:var(--mono);font-weight:500;font-size:13px;letter-spacing:.1em;text-transform:uppercase;padding:6px 12px;border-radius:999px;border:1.5px solid currentColor;margin:0 8px 8px 0}
+.bleed{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+img{display:block}
+.tag{display:inline-block;font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;padding:2px 8px;border-radius:6px;background:#ffe9a8;color:#1a1a1a;vertical-align:middle}
+.cover h1{font-size:104px;margin:14px 0 18px}.cover h1 span{color:var(--accent)}
+.scrim{position:absolute;inset:0;background:linear-gradient(90deg,var(--bg) 8%,color-mix(in srgb,var(--bg) 55%,transparent) 55%,transparent)}
+.front{position:relative}
+.sw{border-radius:14px;overflow:hidden;background:var(--card)}
+.sw__chip{box-shadow:inset 0 0 0 1px rgba(0,0,0,.1);height:150px;display:flex;align-items:flex-end;padding:14px;font-family:var(--head);font-weight:800;font-size:30px;text-transform:{{HEADING_CASE}}}
+.sw__meta{padding:12px 14px;font-family:var(--mono);font-size:12px;line-height:1.6;color:var(--muted)}
+ul.plain{list-style:none}ul.plain li{padding:7px 0;border-bottom:1px solid var(--line)}
+.page--alt ul.plain li{border-color:var(--alt-line)}
+.spec{font-size:112px;line-height:.95;white-space:nowrap}
+.btn{display:inline-block;font-family:var(--head);font-weight:700;text-transform:{{HEADING_CASE}};letter-spacing:.05em;font-size:22px;padding:12px 26px;border-radius:{{BUTTON_RADIUS}}}
+.btn--p{background:var(--primary);color:var(--on-primary)}
+.btn--s{border:2px solid var(--secondary);color:var(--secondary)}
+.page--alt .btn--p{background:var(--accent-alt);color:var(--alt-bg)}.page--alt .btn--s{border-color:var(--secondary-alt);color:var(--secondary-alt)}
+.field{background:var(--card-2);border:1.5px solid var(--line);border-radius:10px;padding:12px 14px;color:var(--muted);font-size:15px}
+.page--alt .field{background:#fff;border-color:var(--alt-line);color:var(--alt-muted)}
+.mini{border-radius:14px;overflow:hidden;position:relative;border:1px solid var(--line);height:560px;margin-top:12px}
+.mini .card{padding:16px}.mini .field{padding:9px 12px}
+.cp{display:grid;grid-template-columns:auto 1fr auto;gap:8px 14px;align-items:center;font-family:var(--mono);font-size:13px}
+.dot{width:28px;height:28px;border-radius:6px;display:grid;place-items:center;font-weight:700;font-size:14px;font-family:var(--head)}
+.pass{color:var(--secondary)}.warn{color:#d98b00}.fail{color:#e0502f}
+.page--alt .pass{color:var(--secondary-alt)}
+
+</style>
+</head>
+<body>
+
+<!-- 1 COVER -->
+<section class="page cover" style="padding:0">
+  <!-- AGENT: use a supplied hero photo only if it is good enough (large, on-brief). Generic or low-resolution stock must NOT be used as the cover: delete the img and the scrim for a plain brand-colour cover. -->
+  <img class="bleed" src="{{COVER_IMAGE}}" alt="">
+  <div class="scrim"></div>
+  <div class="front" style="padding:56px 64px">
+    <img src="{{LOGO_ON_BG}}" width="300" alt="{{CLIENT_NAME}}">
+    <div style="margin-top:140px"><span class="kicker">Brand &amp; web mood board · {{VERSION_DATE}}</span>
+    <h1>{{COVER_HEADLINE_LINE_1}}<br><span>{{COVER_HEADLINE_LINE_2}}</span></h1>
+    <p class="mono" style="font-size:14px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)">{{PREPARED_BY}} · {{CLIENT_SECTOR_AND_PLACE}}</p></div>
+  </div>
+</section>
+
+<!-- 2 BRAND IDEA -->
+<section class="page">
+  <span class="kicker">01 · Brand idea</span>
+  <h2>{{BRAND_IDEA_HEADLINE}}</h2>
+  <div class="cols c2" style="gap:56px">
+    <div>
+      <p>{{BRAND_STORY_FROM_CLIENT_MATERIAL}}</p>
+      <p style="margin-top:16px">{{LOGO_RATIONALE}}</p>
+      <div style="margin-top:28px"><!-- AGENT: the client's own personality words, one pill each -->
+        <span class="pill" style="color:var(--primary)">{{WORD_1}}</span><span class="pill" style="color:var(--secondary)">{{WORD_2}}</span><span class="pill" style="color:var(--tertiary)">{{WORD_3}}</span><span class="pill" style="color:var(--muted)">{{WORD_4}}</span>
+      </div>
+    </div>
+    <div class="cols c2" style="gap:20px">
+      <div class="card"><h3 style="color:var(--secondary)">We are</h3><ul class="plain"><li>{{ARE_1}}</li><li>{{ARE_2}}</li><li>{{ARE_3}}</li><li>{{ARE_4}}</li></ul></div>
+      <div class="card"><h3 style="color:var(--primary)">We are not</h3><ul class="plain"><li>{{NOT_1}}</li><li>{{NOT_2}}</li><li>{{NOT_3}}</li><li>{{NOT_4}}</li></ul></div>
+    </div>
+  </div>
+  <div class="foot"><span>{{CLIENT_NAME}}</span><span>{{PREPARED_BY}} · 02</span></div>
+</section>
+
+<!-- 3 COLOUR -->
+<section class="page">
+  <span class="kicker">02 · Colour</span>
+  <h2>{{COLOUR_HEADLINE}}</h2>
+  <!-- AGENT: one swatch per brand colour (6 columns; use fewer/more with grid-template-columns). Text colour on the chip = whichever of --bg / --fg passes AA on it.
+       hex and OKLCH from scripts/contrast.mjs --palette. Mark any colour the client did not specify with a [confirm] tag. -->
+  <div class="cols" style="grid-template-columns:repeat(6,1fr);gap:16px">
+    <div class="sw"><div class="sw__chip" style="background:var(--c1);color:{{CHIP_TEXT_1}}">{{NAME_1}}</div><div class="sw__meta">{{HEX_1}}<br>{{OKLCH_1}}<br>{{ROLE_1}}</div></div>
+    <div class="sw"><div class="sw__chip" style="background:var(--c2);color:{{CHIP_TEXT_2}}">{{NAME_2}}</div><div class="sw__meta">{{HEX_2}}<br>{{OKLCH_2}}<br>{{ROLE_2}}</div></div>
+    <div class="sw"><div class="sw__chip" style="background:var(--c3);color:{{CHIP_TEXT_3}}">{{NAME_3}}</div><div class="sw__meta">{{HEX_3}}<br>{{OKLCH_3}}<br>{{ROLE_3}}</div></div>
+    <div class="sw"><div class="sw__chip" style="background:var(--c4);color:{{CHIP_TEXT_4}}">{{NAME_4}}</div><div class="sw__meta">{{HEX_4}}<br>{{OKLCH_4}}<br>{{ROLE_4}}</div></div>
+    <div class="sw"><div class="sw__chip" style="background:var(--c5);color:{{CHIP_TEXT_5}}">{{NAME_5}}</div><div class="sw__meta">{{HEX_5}}<br>{{OKLCH_5}}<br>{{ROLE_5}}</div></div>
+    <div class="sw"><div class="sw__chip" style="background:var(--c6);color:{{CHIP_TEXT_6}}">{{NAME_6}}</div><div class="sw__meta">{{HEX_6}}<br>{{OKLCH_6}}<br>{{ROLE_6}}</div></div>
+  </div>
+  <div class="cols c2" style="margin-top:30px">
+    <div><span class="mono" style="font-size:12px;letter-spacing:.16em;color:var(--muted)">PROPORTION</span>
+      <!-- AGENT: a bar of five of the brand colours in the proportion the brand guidelines imply (percentages must total 100) -->
+      <div style="display:flex;height:46px;border-radius:10px;overflow:hidden;margin-top:6px;box-shadow:inset 0 0 0 1px var(--line)"><span style="width:{{BAR_PCT_1}}%;background:var(--c1)"></span><span style="width:{{BAR_PCT_2}}%;background:var(--c2)"></span><span style="width:{{BAR_PCT_3}}%;background:var(--c3)"></span><span style="width:{{BAR_PCT_4}}%;background:var(--c4)"></span><span style="width:{{BAR_PCT_5}}%;background:var(--c5)"></span></div></div>
+    <div><span class="mono" style="font-size:12px;letter-spacing:.16em;color:var(--muted)">RULES</span><p style="font-size:15px;margin-top:6px">{{COLOUR_RULES}}</p></div>
+  </div>
+  <div class="foot"><span>{{CLIENT_NAME}}</span><span>{{PREPARED_BY}} · 03</span></div>
+</section>
+
+<!-- 4 TYPOGRAPHY -->
+<section class="page">
+  <span class="kicker">03 · Typography · self-hosted</span>
+  <div class="cols" style="grid-template-columns:1.25fr 1fr;gap:48px;margin-top:26px">
+    <div>
+      <div class="mono" style="font-size:12px;letter-spacing:.16em;color:var(--muted)">HEADINGS · {{HEADING_FONT}} {{HEADING_WEIGHTS}}</div>
+      <div class="spec" style="font-family:var(--head);font-weight:800;color:var(--primary)">Aa Bb 123</div>
+      <div style="font-family:var(--head);font-weight:800;font-size:46px;line-height:1.05">{{HEADING_SAMPLE}}</div>
+      <div class="mono" style="font-size:12px;letter-spacing:.16em;color:var(--muted);margin-top:22px">BODY · {{BODY_FONT}} {{BODY_WEIGHTS}}</div>
+      <p style="font-size:20px;margin-top:6px">{{BODY_SAMPLE}}</p>
+      <!-- AGENT: delete the mono block if the brand has no third font -->
+      <div class="mono" style="font-size:12px;letter-spacing:.16em;color:var(--muted);margin-top:18px">ACCENT · {{MONO_FONT}}</div>
+      <div class="mono" style="font-size:20px;margin-top:4px;color:var(--secondary)">{{MONO_SAMPLE}}</div>
+    </div>
+    <div class="card" style="align-self:start"><h3>Rules</h3>
+      <ul class="plain" style="font-size:15.5px">
+        <li><b>Self-hosted only.</b> woff2 files served from the site itself (or Bricks custom fonts); no third-party font requests.</li>
+        <li><b>Status:</b> {{FONT_STATUS}}</li>
+        <li>{{TYPE_RULE_1}}</li><li>{{TYPE_RULE_2}}</li>
+        <li>Fallbacks: {{FALLBACK_STACK}}</li>
+      </ul></div>
+  </div>
+  <div class="foot"><span>{{FONT_LICENCE_NOTE}}</span><span>{{PREPARED_BY}} · 04</span></div>
+</section>
+
+<!-- 5 LOGO AND ICONS -->
+<section class="page">
+  <span class="kicker">04 · Logo</span>
+  <h2 style="margin-bottom:18px">{{LOGO_HEADLINE}}</h2>
+  <!-- AGENT: supplied logos on their backgrounds, on their backgrounds. With no logo, set the name in the heading font and say so. -->
+  <div class="cols" style="grid-template-columns:1.2fr 1fr 1fr;gap:20px">
+    <div class="card" style="display:grid;place-items:center;height:210px;background:var(--bg);border:1px solid var(--line)"><img src="{{LOGO_ON_BG}}" width="320" alt="Logo on the default background"></div>
+    <div class="card" style="display:grid;place-items:center;height:210px;background:var(--alt-bg)"><img src="{{LOGO_ON_ALT}}" width="190" alt="Logo on the alternate background"></div>
+    <div class="card" style="display:grid;place-items:center;height:210px;background:var(--primary)"><img src="{{LOGO_MONO}}" width="190" alt="Logo in one colour on the primary colour"></div>
+  </div>
+  <p style="margin-top:14px;font-size:14.5px;color:var(--muted);max-width:none">{{LOGO_RULES}} {{LOGO_NOTES_AND_GAPS}}</p>
+  <div class="foot"><span>Logo files: mood/assets/logo</span><span>{{PREPARED_BY}} · 05</span></div>
+</section>
+
+<!-- 6 IMAGERY -->
+<section class="page">
+  <span class="kicker">05 · Imagery &amp; art direction</span>
+  <div class="cols" style="grid-template-columns:1.5fr 1fr;gap:28px;margin-top:8px">
+    <!-- AGENT: the best supplied photo. If photos are low-resolution or generic stock, say so in the caption: they are placeholders only. -->
+    <div style="position:relative;border-radius:14px;overflow:hidden;height:560px"><img src="{{IMAGERY_IMAGE}}" alt="{{IMAGERY_ALT}}" style="width:100%;height:100%;object-fit:cover"><div style="position:absolute;inset:auto 0 0 0;padding:18px 22px;background:linear-gradient(0deg,rgba(0,0,0,.8),transparent);font-family:var(--mono);font-size:12px;letter-spacing:.12em;color:#fff">{{IMAGERY_CAPTION}}</div></div>
+    <div style="display:grid;gap:16px;align-content:start">
+      <h2 style="font-size:46px;margin:0">{{IMAGERY_HEADLINE}}</h2>
+      <ul class="plain" style="font-size:15.5px">
+        <li><b>Light and mood:</b> {{IMG_LIGHT}}</li><li><b>Subjects:</b> {{IMG_SUBJECTS}}</li>
+        <li><b>Framing:</b> {{IMG_FRAMING}}</li><li><b>Avoid:</b> {{IMG_AVOID}}</li>
+        <li><b>Status:</b> {{IMG_STATUS}}</li>
+      </ul>
+    </div>
+  </div>
+  <div class="foot"><span>Shot list in the brief</span><span>{{PREPARED_BY}} · 06</span></div>
+</section>
+
+<!-- 7 INTERFACE MOCK-UP (default theme) -->
+<section class="page">
+  <span class="kicker">06 · Interface mood · {{DEFAULT_THEME_NAME}} theme</span>
+  <div class="mini" style="background:var(--bg)">
+    <!-- AGENT: a simplified home page: header with logo and nav, hero with the real headline, two buttons, three cards using the real service names, a form. No invented facts. -->
+    <div style="display:flex;justify-content:space-between;align-items:center;padding:18px 30px"><img src="{{LOGO_ON_BG}}" width="190" alt=""><div class="mono" style="font-size:13px;letter-spacing:.12em;display:flex;gap:26px;align-items:center"><span>{{NAV_1}}</span><span>{{NAV_2}}</span><span>{{NAV_3}}</span><span class="btn btn--p" style="font-size:17px;padding:8px 18px">{{CTA_LABEL}}</span></div></div>
+    <div style="padding:10px 30px"><h2 style="font-size:54px;margin:0 0 14px">{{HERO_LINE_1}}<br><span style="color:var(--accent)">{{HERO_LINE_2}}</span></h2><span class="btn btn--p">{{CTA_LABEL}}</span> &nbsp;<span class="btn btn--s">{{CTA_2_LABEL}}</span></div>
+    <div style="padding:14px 30px;display:grid;grid-template-columns:1fr 1fr 1fr 1.1fr;gap:18px">
+      <div class="card"><span class="tag">{{TAG_1}}</span><h3 style="margin-top:10px;font-size:26px">{{CARD_1}}</h3></div>
+      <div class="card"><span class="tag">{{TAG_2}}</span><h3 style="margin-top:10px;font-size:26px">{{CARD_2}}</h3></div>
+      <div class="card"><span class="tag">{{TAG_3}}</span><h3 style="margin-top:10px;font-size:26px">{{CARD_3}}</h3></div>
+      <div class="card" style="display:grid;gap:10px"><div class="field">{{FIELD_1}}</div><div class="field">{{FIELD_2}}</div><span class="btn btn--p" style="text-align:center">{{FORM_BUTTON}}</span></div>
+    </div>
+  </div>
+  <div class="foot"><span>Illustrative only · final layout follows the build</span><span>{{PREPARED_BY}} · 07</span></div>
+</section>
+
+<!-- 8 INTERFACE MOCK-UP (alternate theme). AGENT: delete this whole slide if the brand has one theme only. -->
+<section class="page page--alt">
+  <span class="kicker">07 · Interface mood · {{ALT_THEME_NAME}} theme</span>
+  <div class="mini" style="background:var(--alt-bg);border-color:var(--alt-line);color:var(--alt-fg)">
+    <div style="display:flex;justify-content:space-between;align-items:center;padding:18px 30px"><img src="{{LOGO_ON_ALT}}" width="190" alt=""><div class="mono" style="font-size:13px;letter-spacing:.12em;display:flex;gap:26px;align-items:center"><span>{{NAV_1}}</span><span>{{NAV_2}}</span><span>{{NAV_3}}</span><span class="btn btn--p" style="font-size:17px;padding:8px 18px">{{CTA_LABEL}}</span></div></div>
+    <div style="padding:10px 30px"><h2 style="font-size:54px;margin:0 0 14px">{{HERO_LINE_1}}<br><span style="color:var(--accent-alt)">{{HERO_LINE_2}}</span></h2><span class="btn btn--p">{{CTA_LABEL}}</span> &nbsp;<span class="btn btn--s">{{CTA_2_LABEL}}</span></div>
+    <div style="padding:14px 30px;display:grid;grid-template-columns:1fr 1fr 1fr 1.1fr;gap:18px">
+      <div class="card"><span class="tag">{{TAG_1}}</span><h3 style="margin-top:10px;font-size:26px">{{CARD_1}}</h3></div>
+      <div class="card"><span class="tag">{{TAG_2}}</span><h3 style="margin-top:10px;font-size:26px">{{CARD_2}}</h3></div>
+      <div class="card"><span class="tag">{{TAG_3}}</span><h3 style="margin-top:10px;font-size:26px">{{CARD_3}}</h3></div>
+      <div class="card" style="display:grid;gap:10px"><div class="field">{{FIELD_1}}</div><div class="field">{{FIELD_2}}</div><span class="btn btn--p" style="text-align:center">{{FORM_BUTTON}}</span></div>
+    </div>
+  </div>
+  <div class="foot"><span>Designed, not inverted: accents change to hold contrast</span><span>{{PREPARED_BY}} · 08</span></div>
+</section>
+
+<!-- 9 CONTRAST AND ACCESSIBILITY -->
+<section class="page">
+  <span class="kicker">08 · Contrast, motion &amp; shape</span>
+  <div class="cols c2" style="gap:48px;margin-top:6px">
+    <div>
+      <h3>Contrast (WCAG ratios, measured)</h3>
+      <!-- AGENT: one row per pair the site really uses, from scripts/contrast.mjs. Classes: pass (>=4.5), warn (3 to 4.5: large text and graphics only), fail (<3). Swatch = the pair itself. Mark any brand colour that fails for text with a [confirm] tag and name the proposed deeper partner. -->
+      <div class="cp">
+        <span class="dot" style="background:{{BG_A}};color:{{FG_A}}">Aa</span><span>{{PAIR_A}}</span><span class="pass">{{RATIO_A}} {{RATING_A}}</span>
+        <span class="dot" style="background:{{BG_B}};color:{{FG_B}}">Aa</span><span>{{PAIR_B}}</span><span class="warn">{{RATIO_B}} {{RATING_B}}</span>
+      </div>
+    </div>
+    <div style="display:grid;gap:22px;align-content:start">
+      <div><h3>Motion</h3><p style="font-size:16px">{{MOTION_PERSONALITY}} Movement only under <span class="mono">prefers-reduced-motion: no-preference</span>; with reduced motion, content simply appears.</p></div>
+      <div><h3>Shape &amp; icons</h3><p style="font-size:16px">{{SHAPE_NOTES}}</p></div>
+      <div><h3>Voice samples</h3><p style="font-size:16px">{{VOICE_SAMPLES}}</p></div>
+    </div>
+  </div>
+  <div class="foot"><span>Ratios calculated from the final hex values</span><span>{{PREPARED_BY}} · 09</span></div>
+</section>
+
+<!-- 10 SCALE AND SHAPE: the values /brxp-design applies to the site. Show each at its real size. -->
+<section class="page">
+  <span class="kicker">09 · Scale &amp; shape</span>
+  <div class="cols c2" style="gap:48px;margin-top:20px">
+    <div>
+      <h3>Type scale</h3>
+      <div style="font-family:var(--head);font-weight:800;font-size:{{H1_PX}}px;line-height:1.05">H1 · {{H1_PX}}px</div>
+      <div style="font-family:var(--head);font-weight:800;font-size:{{H2_PX}}px;line-height:1.1;margin-top:8px">H2 · {{H2_PX}}px</div>
+      <div style="font-family:var(--head);font-weight:700;font-size:{{H3_PX}}px;margin-top:8px">H3 · {{H3_PX}}px</div>
+      <p style="font-size:{{BODY_PX}}px;margin-top:10px">Body · {{BODY_PX}}px, line height {{BODY_LINE_HEIGHT}}</p>
+      <p style="font-size:{{SMALL_PX}}px;color:var(--muted)">Small · {{SMALL_PX}}px</p>
+    </div>
+    <div style="display:grid;gap:20px;align-content:start">
+      <div><h3>Spacing</h3>
+        <!-- AGENT: one bar per step; width = the value -->
+        <div class="mono" style="font-size:12px;display:grid;gap:6px"><span style="width:{{SPACE_S}}px;background:var(--primary);height:10px"></span>S {{SPACE_S}}px<span style="width:{{SPACE_M}}px;background:var(--primary);height:10px"></span>M {{SPACE_M}}px<span style="width:{{SPACE_L}}px;background:var(--primary);height:10px"></span>L {{SPACE_L}}px · sections {{SECTION_SPACE}}px</div></div>
+      <div><h3>Corners, borders, buttons</h3>
+        <div style="display:flex;gap:18px;align-items:center;flex-wrap:wrap"><div class="card" style="border-radius:{{CARD_RADIUS}};border:1px solid var(--line)">Card {{CARD_RADIUS}}</div><span class="btn btn--p">Primary</span><span class="btn btn--s">Secondary</span></div>
+        <p style="font-size:15px;margin-top:10px">{{BORDER_AND_SHADOW_RULES}}</p></div>
+    </div>
+  </div>
+  <div class="foot"><span>These values set the site's theme</span><span>{{PREPARED_BY}} · 10</span></div>
+</section>
+
+<!-- 11 DECISIONS NEEDED -->
+<section class="page">
+  <span class="kicker">10 · Decisions needed</span>
+  <h2>{{DECISIONS_HEADLINE}}</h2>
+  <!-- AGENT: fonts: never write that we need permission to download Google Fonts. List a font only if it is NOT a Google Font: "[font] is not a Google Font: the client must hold a licence for it, or choose a Google Font". The top contradictions, brand-colour fails, photography and legal checks that block the build, from the brief. Each with the working assumption used. -->
+  <div class="cols c2" style="gap:36px">
+    <div class="card"><h3 style="color:var(--primary)">Please confirm</h3><ul class="plain" style="font-size:15.5px"><li>{{DECISION_1}}</li><li>{{DECISION_2}}</li><li>{{DECISION_3}}</li><li>{{DECISION_4}}</li></ul></div>
+    <div class="card"><h3 style="color:var(--secondary)">Still to supply</h3><ul class="plain" style="font-size:15.5px"><li>{{SUPPLY_1}}</li><li>{{SUPPLY_2}}</li><li>{{SUPPLY_3}}</li><li>{{SUPPLY_4}}</li></ul></div>
+  </div>
+  <div class="foot"><span>Full list: the project brief</span><span>{{PREPARED_BY}} · 11</span></div>
+</section>
+
+<script src="board-tools.js"></script>
+</body>
+</html>

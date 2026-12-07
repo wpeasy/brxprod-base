@@ -15,18 +15,18 @@ these rules, the skills or the site connection — stop and start a new session
 there.
 
 - **New project:** copy this base's files into a new folder, then run
-  `brx-start` (with the site URL, if there is one). It runs the phases in
-  order — `brx-setup` (connect, inspect) → `brx-brief` (what we're building) →
-  optionally `brx-mood` (mood board) → `brx-design` → `brx-plan` → optionally `brx-mockup` — and resumes from
+  `brxp-start` (with the site URL, if there is one). It runs the phases in
+  order — `brxp-setup` (connect, inspect) → `brxp-brief` (what we're building) →
+  optionally `brxp-mood` (mood board) → `brxp-design` → `brxp-plan` → optionally `brxp-mockup` — and resumes from
   `PROJECT_BRIEF.md` › *Progress*.
 - **This site's facts and tokens:** [DESIGN_SYSTEM.md](DESIGN_SYSTEM.md), generated
-  by the `design-system` skill. **Read it before writing any CSS or naming any token** —
+  by the `brxp-design-system` skill. **Read it before writing any CSS or naming any token** —
   resolve every concept ("spacing M", "section padding", "brand colour") through
-  its *Concept map*. If it is missing or stale, run the `design-system` skill.
+  its *Concept map*. If it is missing or stale, run the `brxp-design-system` skill.
 - **What to write:** [PROJECT_BRIEF.md](PROJECT_BRIEF.md) — business, audience,
   voice, pages, content sources — and the site's own **Site context**
   (`brxprod/get-site-context`), the brief its owner wrote for AI in BRXProd.
-  `brx-brief` copies what the Site context says into the brief; where the two
+  `brxp-brief` copies what the Site context says into the brief; where the two
   disagree, ask. Anything still `_TODO_` is unknown: ask, never invent content,
   contact details or claims — **except for a demo client** (*Project type* in
   the brief), where the agent invents consistent, clearly marked placeholder
@@ -253,7 +253,7 @@ default of Nav (Nestable) for new headers:
 GSAP effect or sliding content.**
 
 - One motion system per project, **GSAP or Bricks Interactions**, recorded in
-  `PROJECT_BRIEF.md` › Motion (asked by `brx-plan`). Not recorded → ask.
+  `PROJECT_BRIEF.md` › Motion (asked by `brxp-plan`). Not recorded → ask.
 - **Never write GSAP yourself** or load it from elsewhere: effects are applied
   through BRXProd's GSAP abilities. An effect the plugin lacks needs the
   user's OK.
@@ -263,9 +263,9 @@ GSAP effect or sliding content.**
 
 ## Connection — Novamira CLI, or the user's own MCP
 
-The site is reached **one** way, chosen in `brx-setup` step 1:
+The site is reached **one** way, chosen in `brxp-setup` step 1:
 
-- **Novamira CLI** (default, set up by `brx-setup`) — the rules below.
+- **Novamira CLI** (default, set up by `brxp-setup`) — the rules below.
 - **The user's own MCP server** — connected by the user at **project scope**,
   never user/global, named after the site; the base doesn't set it up. Call
   the same abilities through it (wherever this file or a skill says
@@ -274,11 +274,11 @@ The site is reached **one** way, chosen in `brx-setup` step 1:
   check. Without a PHP-execution ability on it, *Writing CSS* and the
   design-system extract can't run — tell the user, don't fall back to the
   abilities' CSS writes. If neither connection is present, stop and run
-  `brx-setup`.
+  `brxp-setup`.
 
 ### Novamira CLI
 
-- The site is reached through the `novamira` CLI. The `brx-setup`
+- The site is reached through the `novamira` CLI. The `brxp-setup`
   skill sets `NOVAMIRA_HOME` and `NOVAMIRA_SITE` for each agent — Claude Code in
   `.claude/settings.local.json`, Codex in `.codex/config.toml` (Codex applies it
   only when the project is **trusted**). Neither file is committed. They point
@@ -290,7 +290,7 @@ The site is reached **one** way, chosen in `brx-setup` step 1:
   stops these — this instruction is the only guard, so ask the user first.
 - If `NOVAMIRA_HOME` / `NOVAMIRA_SITE` are not set (and the project doesn't use
   its own MCP), **stop** — do not run `novamira` against the global store. Run
-  `brx-setup` (or, in Codex, check the project is trusted so
+  `brxp-setup` (or, in Codex, check the project is trusted so
   `.codex/config.toml` applies).
 - Health check: `novamira doctor --json`.
 - **Run every `novamira` command on its own** — one command per shell call,
@@ -334,20 +334,20 @@ transition or ratio tokens); the concept map shows these as *not found*.
 marked *Deferred* and still `_TODO_`, don't pick colours yourself — check the
 Site context (`brxprod/get-site-context`) for them, else ask, or build with the
 current palette. Once the user fills it in, apply it with
-`brx-design` before building more.
+`brxp-design` before building more.
 
 **Changing colours:** change only each colour's root (unsuffixed) value —
 variants are auto-generated. **Only the neutral `base` / `surface` colour is
 set to 50% HSL lightness** (use its `-l-N` / `-d-N` variants for lighter or
 darker neutrals); brand colours (`primary`, `secondary`, and `tertiary` where a
 site's palette has one) and status colours keep whatever lightness the design
-needs. Then always run `brxprod/regenerate-a11y-colors`. Details: the `design-system` skill › *Changing colours*.
+needs. Then always run `brxprod/regenerate-a11y-colors`. Details: the `brxp-design-system` skill › *Changing colours*.
 
 **A brief with more colours than our roles:** map Primary (action colour),
 Secondary (nav, links, headings) and Surface (background + text, still at 50%)
 by use; every leftover colour becomes an extra palette colour, root only, named
 `brxp-<spec-name>` — never Tertiary, even where the site has one; check
-contrast and get approval before writing. Steps: the `design-system` skill › *Mapping a brief's colours to the roles*.
+contrast and get approval before writing. Steps: the `brxp-design-system` skill › *Mapping a brief's colours to the roles*.
 
 ## BRXProd systems
 
@@ -446,23 +446,23 @@ enqueue assets. Stored as a snippet and activated per the rule above.
 
 ## Skills
 
-- `brx-start [url]` — picks and runs the next phase:
-  1. `brx-setup` — connect, install skills, check the site, read what's there;
-  2. `brx-brief` — demo or real, design material, questionnaire (works with no
+- `brxp-start [url]` — picks and runs the next phase:
+  1. `brxp-setup` — connect, install skills, check the site, read what's there;
+  2. `brxp-brief` — demo or real, design material, questionnaire (works with no
      site);
-  - optional `brx-mood` — a local mood board refined by feedback; "#14" or a
+  - optional `brxp-mood` — a local mood board refined by feedback; "#14" or a
     pasted board ID means that component (`mood/moodboard.html`);
-  3. `brx-design` — keep, adjust or replace the design system;
-  4. `brx-plan` — build plan, motion, special instructions, Site context;
-  - optional `brx-mockup` — local HTML pages on the site's real CSS, approved
+  3. `brxp-design` — keep, adjust or replace the design system;
+  4. `brxp-plan` — build plan, motion, special instructions, Site context;
+  - optional `brxp-mockup` — local HTML pages on the site's real CSS, approved
     before building (`mockup/`).
-- `design-system` — (re)generate `DESIGN_SYSTEM.md`.
+- `brxp-design-system` — (re)generate `DESIGN_SYSTEM.md`.
 - **Bricks skills first** (`bricks-start-here` and the task's Bricks skill) for
   all Bricks work — from the `~/.bricks/skills/bricks-skills` release checkout,
   as the `bricks@bricks-skills` plugin in Claude Code and symlinked into
-  `~/.agents/skills` for Codex; `brx-setup` installs and updates both. Then
+  `~/.agents/skills` for Codex; `brxp-setup` installs and updates both. Then
   the project's `brxprod`,
-  `brxprod-notes`, `brxprod-feedback` (installed by `brx-setup` from
+  `brxprod-notes`, `brxprod-feedback` (installed by `brxp-setup` from
   `wpeasy/bricks-productivity-skills`, version in
   `.claude/skills/.brxprod-skills-version`) for plugin features, and
   `novamira` for general CLI use.

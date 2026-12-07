@@ -3,7 +3,7 @@
 ## GSAP or Bricks Interactions
 
 The project uses **one** motion system, recorded in `PROJECT_BRIEF.md` › Motion
-(asked by `brx-plan`). If it's not recorded, ask before adding any motion.
+(asked by `brxp-plan`). If it's not recorded, ask before adding any motion.
 Never mix the two on the same element.
 
 - **Bricks Interactions:** Bricks' interactions and entrance animations

@@ -317,7 +317,7 @@ disappears with it. Not in the theme style, a page, or a section.
   picks whichever section-padding variable exists). On another framework,
   replace both with its section padding-block token from the concept map.
 - **Requires** BRXProd's "Header & Footer Heights → CSS Variables" snippet
-  (`header-height`), which sets `--brxp-header-height` on `<html>`. `brx-setup`
+  (`header-height`), which sets `--brxp-header-height` on `<html>`. `brxp-setup`
   status check reports whether it is installed and active.
 - Bricks' `.on-scroll` sticky variant is `position: sticky` (in flow) and
   needs no offset.

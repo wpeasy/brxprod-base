@@ -102,7 +102,7 @@ ul{margin:0;padding-left:20px}
 
 <!-- START -->
 <section class="phase" id="start">
-  <header><span class="tag">Start</span><h2><code>/brx-start [site URL]</code></h2></header>
+  <header><span class="tag">Start</span><h2><code>/brxp-start [site URL]</code></h2></header>
   <div class="flow">
     <div class="box">Copy the base into a new project folder and start a session <em>in that folder</em></div><div class="arrow"></div>
     <div class="box ask">Is the session in the project root?</div>
@@ -122,7 +122,7 @@ ul{margin:0;padding-left:20px}
 
 <!-- SETUP -->
 <section class="phase" id="setup">
-  <header><span class="tag">Phase 1</span><h2>Connect and inspect <code>/brx-setup</code></h2><span class="writes">Writes: DESIGN_SYSTEM.md, Site snapshot · Site: read only unless you approve</span></header>
+  <header><span class="tag">Phase 1</span><h2>Connect and inspect <code>/brxp-setup</code></h2><span class="writes">Writes: DESIGN_SYSTEM.md, Site snapshot · Site: read only unless you approve</span></header>
   <div class="flow">
     <div class="box ask">How does the agent reach the site?<small>Skipped if already connected</small></div>
     <div class="branches">
@@ -146,7 +146,7 @@ ul{margin:0;padding-left:20px}
 
 <!-- BRIEF -->
 <section class="phase" id="brief">
-  <header><span class="tag">Phase 2</span><h2>Discover <code>/brx-brief</code></h2><span class="writes">Writes: PROJECT_BRIEF.md, inspiration/ · Site: nothing</span></header>
+  <header><span class="tag">Phase 2</span><h2>Discover <code>/brxp-brief</code></h2><span class="writes">Writes: PROJECT_BRIEF.md, inspiration/ · Site: nothing</span></header>
   <div class="flow">
     <div class="box ask">Demo client or real client?</div>
     <div class="branches">
@@ -177,9 +177,9 @@ ul{margin:0;padding-left:20px}
 
 <!-- MOOD -->
 <section class="phase optional" id="mood">
-  <header><span class="tag">Optional</span><h2>Mood board <code>/brx-mood</code></h2><span class="writes">Writes: mood/, PROJECT_BRIEF.md · Site: never</span></header>
+  <header><span class="tag">Optional</span><h2>Mood board <code>/brxp-mood</code></h2><span class="writes">Writes: mood/, PROJECT_BRIEF.md · Site: never</span></header>
   <div class="flow">
-    <div class="box ask">Do you want a mood board?<small>Offered once; you can run <code>/brx-mood</code> any time</small></div>
+    <div class="box ask">Do you want a mood board?<small>Offered once; you can run <code>/brxp-mood</code> any time</small></div>
     <div class="branches">
       <div class="branch"><b>No</b><div class="box">Marked skipped → go to <a href="#design">3 Design</a></div></div>
       <div class="branch"><b>Yes</b>
@@ -196,7 +196,7 @@ ul{margin:0;padding-left:20px}
 
 <!-- DESIGN -->
 <section class="phase" id="design">
-  <header><span class="tag">Phase 3</span><h2>Design system <code>/brx-design</code></h2><span class="writes">Writes: theme, palette, fonts on the site; DESIGN_SYSTEM.md</span></header>
+  <header><span class="tag">Phase 3</span><h2>Design system <code>/brxp-design</code></h2><span class="writes">Writes: theme, palette, fonts on the site; DESIGN_SYSTEM.md</span></header>
   <div class="flow">
     <div class="box">Show what the site has now</div><div class="arrow"></div>
     <div class="box ask">What happens to it?</div>
@@ -218,7 +218,7 @@ ul{margin:0;padding-left:20px}
     <div class="branches">
       <div class="branch"><b>Approve</b><div class="box">Apply colours, fonts, scales and button shape; regenerate DESIGN_SYSTEM.md; you check the Style Guide</div><div class="arrow"></div><div class="box done">Design ticked</div></div>
       <div class="branch"><b>Change it</b><div class="box">Revise and show again</div></div>
-      <div class="branch"><b>Decide later</b><div class="box">Colour scheme marked Deferred; phase left unticked<small><code>/brx-start</code> moves on to the plan and reminds you it is outstanding</small></div></div>
+      <div class="branch"><b>Decide later</b><div class="box">Colour scheme marked Deferred; phase left unticked<small><code>/brxp-start</code> moves on to the plan and reminds you it is outstanding</small></div></div>
     </div>
   </div>
 </section>
@@ -226,7 +226,7 @@ ul{margin:0;padding-left:20px}
 
 <!-- PLAN -->
 <section class="phase" id="plan">
-  <header><span class="tag">Phase 4</span><h2>Build plan <code>/brx-plan</code></h2><span class="writes">Writes: Build plan; Site context on the site</span></header>
+  <header><span class="tag">Phase 4</span><h2>Build plan <code>/brxp-plan</code></h2><span class="writes">Writes: Build plan; Site context on the site</span></header>
   <div class="flow">
     <div class="box">Draft pages and sections, header and footer, menus, data, forms, images, build order</div><div class="arrow"></div>
     <div class="box ask">Which motion system?<small>Skipped if already recorded</small></div>
@@ -246,7 +246,7 @@ ul{margin:0;padding-left:20px}
 
 <!-- MOCKUP -->
 <section class="phase optional" id="mockup">
-  <header><span class="tag">Optional</span><h2>Page mock-ups <code>/brx-mockup</code></h2><span class="writes">Writes: mockup/ only, until you approve</span></header>
+  <header><span class="tag">Optional</span><h2>Page mock-ups <code>/brxp-mockup</code></h2><span class="writes">Writes: mockup/ only, until you approve</span></header>
   <div class="flow">
     <div class="box ask">Mock up first, or build straight into Bricks?<small>Asked once</small></div>
     <div class="branches">
@@ -289,15 +289,15 @@ ul{margin:0;padding-left:20px}
   <div class="scroll">
   <table>
     <tr><th>You want to</th><th>Run</th></tr>
-    <tr><td>Carry on where you left off, or ask what's next</td><td><code>/brx-start</code></td></tr>
-    <tr><td>Re-check or reconnect the site</td><td><code>/brx-setup</code> (safe to repeat)</td></tr>
-    <tr><td>Change colours, fonts or scales</td><td><code>/brx-design</code></td></tr>
-    <tr><td>Refresh the token list after a site change</td><td><code>/design-system</code></td></tr>
-    <tr><td>Update the plan or the Site context</td><td><code>/brx-plan</code></td></tr>
-    <tr><td>Add a mood board or mock-up you skipped</td><td><code>/brx-mood</code>, <code>/brx-mockup</code></td></tr>
+    <tr><td>Carry on where you left off, or ask what's next</td><td><code>/brxp-start</code></td></tr>
+    <tr><td>Re-check or reconnect the site</td><td><code>/brxp-setup</code> (safe to repeat)</td></tr>
+    <tr><td>Change colours, fonts or scales</td><td><code>/brxp-design</code></td></tr>
+    <tr><td>Refresh the token list after a site change</td><td><code>/brxp-design-system</code></td></tr>
+    <tr><td>Update the plan or the Site context</td><td><code>/brxp-plan</code></td></tr>
+    <tr><td>Add a mood board or mock-up you skipped</td><td><code>/brxp-mood</code>, <code>/brxp-mockup</code></td></tr>
   </table>
   </div>
-  <p class="loop">In Codex, use <code>$brx-start</code> and so on.</p>
+  <p class="loop">In Codex, use <code>$brxp-start</code> and so on.</p>
 </section>
 
 </main>

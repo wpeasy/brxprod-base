@@ -2,15 +2,15 @@
   "permissions": {
     "allow": [
       "Bash(novamira:*)",
-      "Bash(sh .claude/skills/design-system/scripts/generate.sh)",
-      "Bash(sh .claude/skills/brx-setup/scripts/install-skills.sh)",
-      "Bash(sh .claude/skills/brx-setup/scripts/install-bricks-skills.sh)",
-      "Bash(python3 .claude/skills/brx-setup/scripts/status.py)",
-      "Bash(python3 .claude/skills/brx-setup/scripts/status.py --json)",
-      "Bash(node .claude/skills/brx-mood/scripts/number.mjs:*)",
-      "Bash(node .claude/skills/brx-mood/scripts/contrast.mjs:*)",
-      "Bash(node .claude/skills/brx-mockup/scripts/pull-site.mjs:*)",
-      "Bash(node .claude/skills/brx-mockup/scripts/check.mjs:*)"
+      "Bash(sh .claude/skills/brxp-design-system/scripts/generate.sh)",
+      "Bash(sh .claude/skills/brxp-setup/scripts/install-skills.sh)",
+      "Bash(sh .claude/skills/brxp-setup/scripts/install-bricks-skills.sh)",
+      "Bash(python3 .claude/skills/brxp-setup/scripts/status.py)",
+      "Bash(python3 .claude/skills/brxp-setup/scripts/status.py --json)",
+      "Bash(node .claude/skills/brxp-mood/scripts/number.mjs:*)",
+      "Bash(node .claude/skills/brxp-mood/scripts/contrast.mjs:*)",
+      "Bash(node .claude/skills/brxp-mockup/scripts/pull-site.mjs:*)",
+      "Bash(node .claude/skills/brxp-mockup/scripts/check.mjs:*)"
     ]
   }
 }
