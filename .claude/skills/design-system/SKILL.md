@@ -1,6 +1,6 @@
 ---
 name: design-system
-description: Generate or refresh DESIGN_SYSTEM.md from the connected BRXProd/Bricks site — detects the token framework (Bricks Wireframes `brxw-*` or Core Framework, unprefixed or user-prefixed), maps design concepts to this site's actual token names, and lists framework tokens, the shared BRXProd `brxp-*` layer, palettes, global classes and theme styles. Use when the user runs `/design-system`, after `/setup-site`, or whenever the site's variables, classes or palettes change. Read DESIGN_SYSTEM.md (do not regenerate) when you only need a token name.
+description: Generate or refresh DESIGN_SYSTEM.md from the connected BRXProd/Bricks site — detects the token framework (Bricks Wireframes `brxw-*` or Core Framework, unprefixed or user-prefixed), maps design concepts to this site's actual token names, and lists framework tokens, the shared BRXProd `brxp-*` layer, palettes, global classes and theme styles. Use when the user runs `/design-system`, after `/brx-setup`, or whenever the site's variables, classes or palettes change. Read DESIGN_SYSTEM.md (do not regenerate) when you only need a token name.
 ---
 
 # /design-system
@@ -27,7 +27,7 @@ That script:
    `<!-- design-system:start … -->` and `<!-- design-system:end -->`. Anything
    outside the fence (the *Project notes* section) survives.
 
-Prerequisites: `NOVAMIRA_HOME` / `NOVAMIRA_SITE` set by `/setup-site`, and
+Prerequisites: `NOVAMIRA_HOME` / `NOVAMIRA_SITE` set by `/brx-setup`, and
 `python3` locally.
 
 ## After running

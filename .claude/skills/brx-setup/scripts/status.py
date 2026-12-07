@@ -2,7 +2,7 @@
 """Read-only readiness check for a BRXProd project and its site.
 
 Usage (from the project root):
-    python3 .claude/skills/init-brxprod/scripts/status.py [--json]
+    python3 .claude/skills/brx-setup/scripts/status.py [--json]
 
 Prints a checklist. Each line is PASS / WARN / FAIL with the fix the user (not
 the agent) should make. Nothing here writes to the site or the project.
@@ -91,7 +91,7 @@ def main():
 
     # --- Project -----------------------------------------------------------
     if not (os.environ.get("NOVAMIRA_HOME") and os.environ.get("NOVAMIRA_SITE")):
-        add("FAIL", "Connection", "NOVAMIRA_HOME / NOVAMIRA_SITE not set", "run /setup-site <url>")
+        add("FAIL", "Connection", "NOVAMIRA_HOME / NOVAMIRA_SITE not set", "run /brx-setup <url>")
         return finish(rows, facts)
 
     stamp = os.path.join(ROOT, ".claude", "skills", ".brxprod-skills-version")
@@ -112,14 +112,14 @@ def main():
         add("PASS", "Skills", "Bricks agent skills: " + ", ".join(found))
     else:
         add("FAIL", "Skills", "Bricks agent skills not found",
-            "run: sh .claude/skills/init-brxprod/scripts/install-bricks-skills.sh")
+            "run: sh .claude/skills/brx-setup/scripts/install-bricks-skills.sh")
 
     # --- Site --------------------------------------------------------------
     doctor, err = novamira("doctor")
     if not doctor or doctor.get("status") != "pass":
         failing = [c["id"] for c in (doctor or {}).get("checks", []) if c.get("status") != "pass"]
         add("FAIL", "Connection", "novamira doctor failed: %s" % (", ".join(failing) or err),
-            "fix the failing check; re-run /setup-site if the token is invalid")
+            "fix the failing check; re-run /brx-setup if the token is invalid")
         return finish(rows, facts)
     add("PASS", "Connection", "novamira doctor passes")
 
@@ -197,7 +197,7 @@ def main():
         for sid, stems in SNIPPETS.items():
             hit = [(f, st) for f, st in snips.items() if any(s in f for s in stems)]
             if not hit:
-                add("WARN", "Snippets", "%s not installed" % sid, "init offers: brxprod/install-snippet {\"id\":\"%s\"} (draft)" % sid)
+                add("WARN", "Snippets", "%s not installed" % sid, "offer: brxprod/install-snippet {\"id\":\"%s\"} (draft)" % sid)
             else:
                 add("PASS" if hit[0][1] == "published" else "WARN", "Snippets", "%s: %s" % (sid, hit[0][1]),
                     "" if hit[0][1] == "published" else "agent activates it when the build needs it")
@@ -211,11 +211,11 @@ def main():
 
     # --- Project docs ------------------------------------------------------
     ds = os.path.join(ROOT, "DESIGN_SYSTEM.md")
-    add("PASS" if os.path.exists(ds) else "FAIL", "Docs",
-        "DESIGN_SYSTEM.md present" if os.path.exists(ds) else "DESIGN_SYSTEM.md missing", "" if os.path.exists(ds) else "run /design-system")
+    add("PASS" if os.path.exists(ds) else "WARN", "Docs",
+        "DESIGN_SYSTEM.md present" if os.path.exists(ds) else "DESIGN_SYSTEM.md missing", "" if os.path.exists(ds) else "brx-setup step 4 generates it")
     brief = os.path.join(ROOT, "PROJECT_BRIEF.md")
     if not os.path.exists(brief):
-        add("WARN", "Docs", "PROJECT_BRIEF.md missing", "init creates the template")
+        add("WARN", "Docs", "PROJECT_BRIEF.md missing", "run /brx-brief")
     elif "_TODO_" in open(brief).read():
         add("WARN", "Docs", "PROJECT_BRIEF.md still has _TODO_ fields", "fill it in so the agent can write content")
     else:

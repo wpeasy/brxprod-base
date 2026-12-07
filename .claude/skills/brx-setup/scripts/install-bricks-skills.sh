@@ -5,7 +5,7 @@
 #   - checkout:    ~/.bricks/skills/bricks-skills, pinned to the latest release
 #   - Claude Code: marketplace `bricks-skills` (that checkout) + plugin bricks@bricks-skills
 #   - Codex:       symlinks in ~/.agents/skills
-# Run from the project root: sh .claude/skills/init-brxprod/scripts/install-bricks-skills.sh
+# Run from the project root: sh .claude/skills/brx-setup/scripts/install-bricks-skills.sh
 set -u
 
 REPO="https://github.com/codeerhq/bricks-skills.git"

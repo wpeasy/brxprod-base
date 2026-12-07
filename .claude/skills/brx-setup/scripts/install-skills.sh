@@ -2,7 +2,7 @@
 # Install / update the BRXProd agent skills into this project's .claude/skills/.
 # Checks first: if the installed version matches the repo's latest commit and
 # every skill is present, nothing is downloaded.
-# Run from the project root: sh .claude/skills/init-brxprod/scripts/install-skills.sh
+# Run from the project root: sh .claude/skills/brx-setup/scripts/install-skills.sh
 set -eu
 
 REPO="https://github.com/wpeasy/bricks-productivity-skills.git"

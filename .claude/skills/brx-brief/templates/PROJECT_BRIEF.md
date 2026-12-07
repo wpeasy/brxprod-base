@@ -9,6 +9,23 @@
 > then marks fictional details as fictional and uses reserved values (e.g.
 > example.com e-mail, ACMA/Ofcom/NANP fictional phone ranges).
 
+## Progress
+
+- [ ] Setup (`/brx-setup`)
+- [ ] Brief (`/brx-brief`)
+- [ ] Design (`/brx-design`)
+- [ ] Plan (`/brx-plan`)
+
+## Project type
+
+- **Client:** _TODO_ — demo (made up) or real
+- **Site:** _TODO_ — new, or changing an existing one (what changes, what must not)
+
+## Design material
+
+_TODO_ — what is supplied (files in `inspiration/`, Figma / paper.design links,
+reference sites), each marked **High** fidelity or **Inspiration**; or none.
+
 ## Business
 
 | | |
@@ -77,10 +94,9 @@ publish). Never invented for a real business.
 ## Colour scheme
 
 **Theme:** _TODO_ — **Light** (light page, dark text) or **Dark** (dark page,
-light text). `init-brxprod` asks whether to take this from the site's Site
-context, set it now, or here in the brief;
-it decides the Surfaces and the page colours, which are set after Primary and
-Secondary below. If you fill this section in later, re-run `/init-brxprod` (or
+light text). `/brx-design` proposes it from the design material, the Site
+context or your answers; it decides the Surfaces and the page colours, which are set after Primary and
+Secondary below. If you fill this section in later, run `/brx-design` (or
 ask the agent to apply the brief's colours) to write them to the site.
 
 _TODO_ — the root colours, or "agent to propose". Per AGENTS.md › Changing
@@ -106,7 +122,7 @@ More spec colours than roles? Map them per the `design-system` skill ›
 ## Visual language
 
 The shapes and surfaces that make the site look like the design. Fill from the
-mood board or screenshots, not from guesses — `init-brxprod` and the agent read
+mood board or screenshots, not from guesses — `/brx-design` and the agent read
 this before building (AGENTS.md › Design fidelity).
 
 - **Button shape:** _TODO_ — pill (fully rounded), rounded (say how much) or
@@ -120,7 +136,7 @@ this before building (AGENTS.md › Design fidelity).
 
 ## Motion
 
-_TODO_ — **GSAP** or **Bricks Interactions** (asked by `init-brxprod`; see
+_TODO_ — **GSAP** or **Bricks Interactions** (asked by `/brx-plan`; see
 AGENTS.md › Motion). Note any effects the design calls for.
 
 ## Imagery
@@ -129,11 +145,22 @@ AGENTS.md › Motion). Note any effects the design calls for.
 - **Source:** _TODO_ — client photos, stock (which library), or placeholders.
   The agent asks before downloading each batch and records credits.
 
-## Design inspiration
-
-_TODO_ — screenshots or URLs, and whether they are inspiration only or a
-design to match.
-
 ## Content sources
 
 _TODO_ — existing site, documents, or "write from this brief".
+
+## Needed from the client
+
+_TODO_ — real clients only: what is still to be supplied (or "nothing").
+
+## Special instructions
+
+_TODO_ — anything every build must follow.
+
+## Site snapshot
+
+_TODO_ — written by `/brx-setup`: framework, existing pages, templates, menus.
+
+## Build plan
+
+_TODO_ — written by `/brx-plan`.

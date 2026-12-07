@@ -25,7 +25,7 @@ site's own framework tokens — Bricks Wireframes or Core Framework.
 
 - Claude Code and/or Codex
 - Node.js 22.20+ (for the Novamira CLI), `python3`, `git`
-- Nothing else — the init skill installs the agent skills (BRXProd's and
+- Nothing else — `/brx-setup` installs the agent skills (BRXProd's and
   [Bricks'](https://github.com/codeerhq/bricks-skills)) itself.
 
 ## Quick start
@@ -41,36 +41,31 @@ site's own framework tokens — Bricks Wireframes or Core Framework.
 2. In the new project, delete the per-site lines from `.gitignore`
    (`DESIGN_SYSTEM.md`, `PROJECT_BRIEF.md`) so the site's files get committed.
 3. **Start a new agent session inside the new folder** (it must be the
-   session's working directory), then run the init skill. Agents load
+   session's working directory), then run `/brx-start`. Agents load
    `CLAUDE.md` / `AGENTS.md`, the project skills and `.claude/settings*.json`
    only from the folder the session starts in — a session that copied the files
    into a subfolder has none of them and will ignore the house rules. If an
    agent did the copy, or you're unsure, tell it first: *"Read `CLAUDE.md` and
    `AGENTS.md` in full before doing any work."*
 
-   - Claude Code: `/init-brxprod https://example.com/`
+   - Claude Code: `/brx-start https://example.com/`
    - Codex: **trust the project** first (Codex only applies the project's
-     `.codex/config.toml` to trusted projects), then `$init-brxprod https://example.com/`
+     `.codex/config.toml` to trusted projects), then `$brx-start https://example.com/`
 
-   Approve the login in your browser when asked. Init writes the site
-   connection for both agents, so you can switch between them.
-4. Fill in `PROJECT_BRIEF.md`, then start a new chat and start building.
+   No site yet? Run `/brx-start` without a URL and write the brief first.
+   Approve the login in your browser when asked.
 
-Re-run the init skill any time to re-check that the site is ready; finished
-steps are skipped.
+## The four phases
 
-## What the init skill does
+`/brx-start` runs the next unfinished one and records progress in
+`PROJECT_BRIEF.md`, so a new chat carries on where you left off.
 
-| Step | |
+| Phase | |
 |---|---|
-| **Connect** | Asks: Novamira CLI or your own MCP. Novamira → logs in to the site and pins this project to it (see *Site isolation*). Own MCP → tells you to add it at project scope, then checks it reaches the right site on the next run. |
-| **Skills** | Checks, then installs or updates, the BRXProd skills (`brxprod`, `brxprod-notes`, `brxprod-feedback`, into the project) and Bricks' skills (the release checkout in `~/.bricks/skills/bricks-skills`, as a Claude Code plugin and Codex symlinks). Skips anything already current. |
-| **Status** | Read-only readiness check — Bricks abilities, BRXProd ability groups, framework, class sets, theme style, code manager, snippets, Style Guide. Every problem comes with the switch to fix it. |
-| **Brief** | Creates `PROJECT_BRIEF.md` and fills in whatever the site's **Site context** (BRXProd → Settings → AI, read with `brxprod/get-site-context`, BRXProd 1.5.31+) already says; you fill in the rest. |
-| **Theme & colours** | First asks whether to take them from the Site context, define them now, or later in the brief (later skips this step until the brief is filled in and init is re-run). If now: asks whether the site is light or dark, then for the Primary and Secondary colours. After you approve the mapping it sets the palette roots, regenerates their shades and the a11y text colours, sets BRXProd Surfaces 1–4 for the theme (5 and 6 follow the palette by default) (needs BRXProd 1.3.6+ and **Edit Surfaces**), and links the page background, body, heading and link colours to Surface 1. Records it all in the brief. |
-| **Design system** | Generates `DESIGN_SYSTEM.md` from the live site, after the colours are set. |
-| **Motion** | Asks whether the site uses GSAP (effects installed through BRXProd's GSAP Effects abilities, loaded by its `gsap-loader` snippet) or Bricks Interactions, and records it in the brief. |
-| **Report** | Ends with *ready to build* or *blocked by …*. |
+| **1. `/brx-setup`** | Novamira CLI or your own MCP; installs and checks the Bricks and BRXProd skills; readiness check (each problem names the switch to fix it); reads the framework, design system, Site context and existing content. |
+| **2. `/brx-brief`** | Demo or real client, new or existing site; design material (mood boards, mockups, Figma or paper.design are matched closely, reference sites are inspiration only); a short questionnaire; you approve the brief. |
+| **3. `/brx-design`** | Keep, adjust or replace the design system. Proposes colours, fonts and shapes before writing anything. |
+| **4. `/brx-plan`** | Pages and sections, header and footer, data, forms, motion (GSAP or Bricks Interactions), special instructions; then writes the site's BRXProd Site context. |
 
 The agent never turns on a disabled ability itself — it tells you which switch
 to use. It does activate the code snippets the build needs, checking the site
@@ -92,12 +87,15 @@ standards/
 .claude/
   settings.json           Shared Claude Code permission rules
   skills/
-    init-brxprod/         One-command setup and status check
-    setup-site/           Connection step on its own
+    brx-start/            Picks the next phase
+    brx-setup/            Connect, skills, readiness check
+    brx-brief/            Questionnaire and brief
+    brx-design/           Design system
+    brx-plan/             Build plan and Site context
     design-system/        Generates DESIGN_SYSTEM.md
-    brxprod*/             BRXProd skills (installed by init)
+    brxprod*/             BRXProd skills (installed by brx-setup)
 
-Per site — created by init, not in this base:
+Per site — created by the phases, not in this base:
   DESIGN_SYSTEM.md        Framework, tokens, concept map, classes
   PROJECT_BRIEF.md        Business, audience, voice, pages, content
   .claude/novamira/              Site profile store (never committed)
@@ -107,7 +105,7 @@ Per site — created by init, not in this base:
 
 ## DESIGN_SYSTEM.md
 
-Generated from the site by the `design-system` skill (run by init; re-run whenever the
+Generated from the site by the `design-system` skill (run by brx-setup and brx-design; re-run whenever the
 site's variables, classes or palettes change). Its **concept map** turns
 framework-neutral ideas — "spacing M", "section padding", "brand colour" — into
 the site's real token names, so the standards work on both frameworks and the
@@ -140,7 +138,7 @@ design instructions → `AGENTS.md` and `standards/` → other skills.
 
 A project can only reach its own site:
 
-- Init gives the project a private Novamira profile store (`.claude/novamira/`)
+- `/brx-setup` gives the project a private Novamira profile store (`.claude/novamira/`)
   holding exactly one site, and pins it for Claude Code
   (`.claude/settings.local.json`) and Codex (`.codex/config.toml`). All are
   gitignored.
@@ -151,11 +149,11 @@ A project can only reach its own site:
 
 ## Updating
 
-- **BRXProd skills:** re-run the init skill (or
-  `sh .claude/skills/init-brxprod/scripts/install-skills.sh`). The installed
+- **BRXProd skills:** re-run `/brx-setup` (or
+  `sh .claude/skills/brx-setup/scripts/install-skills.sh`). The installed
   version is in `.claude/skills/.brxprod-skills-version`.
-- **Bricks skills:** re-run the init skill (or
-  `sh .claude/skills/init-brxprod/scripts/install-bricks-skills.sh`) — it
+- **Bricks skills:** re-run `/brx-setup` (or
+  `sh .claude/skills/brx-setup/scripts/install-bricks-skills.sh`) — it
   upgrades the release checkout, which both Claude Code and Codex read from.
 - **This base:** a project is a copy, not a fork — copy improved files
   (`AGENTS.md`, `standards/`, `.claude/skills/`) across from a fresh clone.

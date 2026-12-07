@@ -6,8 +6,8 @@ set -eu
 DIR=$(cd "$(dirname "$0")" && pwd)
 ROOT=$(cd "$DIR/../../../.." && pwd)
 
-: "${NOVAMIRA_SITE:?NOVAMIRA_SITE is not set - run /setup-site first}"
-: "${NOVAMIRA_HOME:?NOVAMIRA_HOME is not set - run /setup-site first}"
+: "${NOVAMIRA_SITE:?NOVAMIRA_SITE is not set - run /brx-setup first}"
+: "${NOVAMIRA_HOME:?NOVAMIRA_HOME is not set - run /brx-setup first}"
 command -v python3 >/dev/null 2>&1 || { echo "python3 is required" >&2; exit 1; }
 
 TMP=$(mktemp -d)

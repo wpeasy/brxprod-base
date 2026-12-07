@@ -1,12 +1,6 @@
----
-name: setup-site
-description: Connect this project (a copy of the BRXProd base project) to its one WordPress site through the Novamira CLI, isolated so it can never reach another site — project-local NOVAMIRA_HOME profile store, pinned NOVAMIRA_SITE, OAuth login, doctor check, then DESIGN_SYSTEM.md. Use when the user runs `/setup-site <site-url>`, starts a new project from the base, or asks to connect/reconnect this project to a site.
----
+# Connecting with the Novamira CLI
 
-# /setup-site <site-url>
-
-Novamira connections only. A project on the user's own MCP server skips this
-skill (`init-brxprod` step 1).
+Part of `brx-setup` step 1. Novamira connections only.
 
 Gives this project its own Novamira profile store containing exactly one site,
 and pins it. Every `novamira` command run from this project then reaches only
@@ -91,7 +85,7 @@ Also write `.codex/config.toml` (gitignored) so Codex gets the same pin —
 Codex applies it only once the user marks the project as **trusted**:
 
 ```toml
-# Per-site Codex settings — written by the setup-site skill. Never commit.
+# Per-site Codex settings — written by the brx-setup skill. Never commit.
 [shell_environment_policy]
 set = { NOVAMIRA_HOME = "<H>", NOVAMIRA_SITE = "<profile name>" }
 
@@ -116,16 +110,7 @@ Then check BRXProd's abilities: `novamira run brxprod/get-context --json`. If
 it is `ability_not_found`, the owner must enable them under **Settings → AI
 Tools → WordPress Abilities** in BRXProd — tell them, don't work around it.
 
-## 5. Generate the design system
+## 5. Back to brx-setup
 
-Skip this when `/init-brxprod` called you — it runs the design system itself.
-Otherwise run the `/design-system` skill. Its script reads the env vars, so if this
-session does not yet see the new values, prefix the command with the same
-`NOVAMIRA_HOME=… NOVAMIRA_SITE=…`.
-
-## 6. Report
-
-Site URL, profile, framework detected, design-system counts, and that a new
-chat may be needed for the env vars to apply everywhere. Remind the user, if
-this is a site project rather than the base, to delete the per-site lines
-(`DESIGN_SYSTEM.md`, `PROJECT_BRIEF.md`) from `.gitignore` so they are committed.
+Note the site URL and profile for the report. A new chat may be needed for the
+env vars to apply everywhere. Continue with `brx-setup` step 2.

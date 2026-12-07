@@ -2,9 +2,10 @@
 
 ## Claude Code specifics
 
-- Invoke skills as `/init-brxprod`, `/setup-site`, `/design-system`.
+- Invoke skills as `/brx-start`, `/brx-setup`, `/brx-brief`, `/brx-design`,
+  `/brx-plan`, `/design-system`.
 - Bricks' skills come from the `bricks@bricks-skills` plugin, installed by
-  `init-brxprod` from the `~/.bricks/skills/bricks-skills` release checkout, and
+  `brx-setup` from the `~/.bricks/skills/bricks-skills` release checkout, and
   appear as `bricks:<skill>`.
 - `.claude/settings.json` (shared) allows `novamira` and the project scripts,
   so they run without prompting. Nothing blocks login, site switching or

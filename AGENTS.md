@@ -14,8 +14,10 @@ session must run *in* the project folder; one started elsewhere hasn't loaded
 these rules, the skills or the site connection — stop and start a new session
 there.
 
-- **New project:** copy this base's files into a new folder, then run the `init-brxprod`
-  skill with the site URL. Re-run it any time to re-check the site is ready.
+- **New project:** copy this base's files into a new folder, then run
+  `brx-start` (with the site URL, if there is one). It runs the phases in
+  order — `brx-setup` (connect, inspect) → `brx-brief` (what we're building) →
+  `brx-design` → `brx-plan` — and resumes from `PROJECT_BRIEF.md` › *Progress*.
 - **This site's facts and tokens:** [DESIGN_SYSTEM.md](DESIGN_SYSTEM.md), generated
   by the `design-system` skill. **Read it before writing any CSS or naming any token** —
   resolve every concept ("spacing M", "section padding", "brand colour") through
@@ -23,9 +25,12 @@ there.
 - **What to write:** [PROJECT_BRIEF.md](PROJECT_BRIEF.md) — business, audience,
   voice, pages, content sources — and the site's own **Site context**
   (`brxprod/get-site-context`), the brief its owner wrote for AI in BRXProd.
-  `init-brxprod` copies what the Site context says into the brief; where the
-  two disagree, ask. Anything still `_TODO_` is unknown: ask, never invent
-  content, contact details or claims.
+  `brx-brief` copies what the Site context says into the brief; where the two
+  disagree, ask. Anything still `_TODO_` is unknown: ask, never invent content,
+  contact details or claims — **except for a demo client** (*Project type* in
+  the brief), where the agent invents consistent, clearly marked placeholder
+  content (testimonials and statistics included), uses reserved contact values
+  and may use stock images.
 
 ## Order of authority
 
@@ -276,7 +281,7 @@ default of Nav (Nestable) for new headers:
 ### Motion — GSAP or Bricks Interactions
 
 The project uses **one** motion system, recorded in `PROJECT_BRIEF.md` › Motion
-(asked by `init-brxprod`). If it's not recorded, ask before adding any motion.
+(asked by `brx-plan`). If it's not recorded, ask before adding any motion.
 Never mix the two on the same element.
 
 - **Bricks Interactions:** Bricks' interactions and entrance animations
@@ -385,9 +390,9 @@ effects) and never hand-written carousel JS.
 
 ## Connection — Novamira CLI, or the user's own MCP
 
-The site is reached **one** way, chosen at init (`init-brxprod` step 1):
+The site is reached **one** way, chosen in `brx-setup` step 1:
 
-- **Novamira CLI** (default, set up by `setup-site`) — the rules below.
+- **Novamira CLI** (default, set up by `brx-setup`) — the rules below.
 - **The user's own MCP server** — connected by the user at **project scope**,
   never user/global, named after the site; the base doesn't set it up. Call
   the same abilities through it (wherever this file or a skill says
@@ -396,11 +401,11 @@ The site is reached **one** way, chosen at init (`init-brxprod` step 1):
   check. Without a PHP-execution ability on it, *Writing CSS* and the
   design-system extract can't run — tell the user, don't fall back to the
   abilities' CSS writes. If neither connection is present, stop and run
-  `init-brxprod`.
+  `brx-setup`.
 
 ### Novamira CLI
 
-- The site is reached through the `novamira` CLI. The `setup-site`
+- The site is reached through the `novamira` CLI. The `brx-setup`
   skill sets `NOVAMIRA_HOME` and `NOVAMIRA_SITE` for each agent — Claude Code in
   `.claude/settings.local.json`, Codex in `.codex/config.toml` (Codex applies it
   only when the project is **trusted**). Neither file is committed. They point
@@ -412,7 +417,7 @@ The site is reached **one** way, chosen at init (`init-brxprod` step 1):
   stops these — this instruction is the only guard, so ask the user first.
 - If `NOVAMIRA_HOME` / `NOVAMIRA_SITE` are not set (and the project doesn't use
   its own MCP), **stop** — do not run `novamira` against the global store. Run
-  `setup-site` (or, in Codex, check the project is trusted so
+  `brx-setup` (or, in Codex, check the project is trusted so
   `.codex/config.toml` applies).
 - Health check: `novamira doctor --json`.
 - **Run every `novamira` command on its own** — one command per shell call,
@@ -456,7 +461,7 @@ transition or ratio tokens); the concept map shows these as *not found*.
 marked *Deferred* and still `_TODO_`, don't pick colours yourself — check the
 Site context (`brxprod/get-site-context`) for them, else ask, or build with the
 current palette. Once the user fills it in, apply it with
-`init-brxprod` step 5 (5c–5e) before building more.
+`brx-design` before building more.
 
 **Changing colours:** change only each colour's root (unsuffixed) value —
 variants are auto-generated. **Only the neutral `base` / `surface` colour is
@@ -666,16 +671,19 @@ enqueue assets. Stored as a snippet and activated per the rule above.
 
 ## Skills
 
-- `init-brxprod [url]` — connect, install skills, check site readiness,
-  generate the design system, create the brief, choose the motion system.
-- `setup-site <url>` — connection step on its own (also run by init).
+- `brx-start [url]` — picks and runs the next phase:
+  1. `brx-setup` — connect, install skills, check the site, read what's there;
+  2. `brx-brief` — demo or real, design material, questionnaire (works with no
+     site);
+  3. `brx-design` — keep, adjust or replace the design system;
+  4. `brx-plan` — build plan, motion, special instructions, Site context.
 - `design-system` — (re)generate `DESIGN_SYSTEM.md`.
 - **Bricks skills first** (`bricks-start-here` and the task's Bricks skill) for
   all Bricks work — from the `~/.bricks/skills/bricks-skills` release checkout,
   as the `bricks@bricks-skills` plugin in Claude Code and symlinked into
-  `~/.agents/skills` for Codex; `init-brxprod` installs and updates both. Then
+  `~/.agents/skills` for Codex; `brx-setup` installs and updates both. Then
   the project's `brxprod`,
-  `brxprod-notes`, `brxprod-feedback` (installed by init from
+  `brxprod-notes`, `brxprod-feedback` (installed by `brx-setup` from
   `wpeasy/bricks-productivity-skills`, version in
   `.claude/skills/.brxprod-skills-version`) for plugin features, and
   `novamira` for general CLI use.

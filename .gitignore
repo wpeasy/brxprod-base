@@ -1,4 +1,4 @@
-# Site connection — created per project by /setup-site, never shared
+# Site connection — created per project by /brx-setup, never shared
 .claude/novamira/
 .claude/settings.local.json
 .codex/config.toml
@@ -6,10 +6,11 @@
 # Scratch input for `novamira --input @file`
 .claude/tmp/
 
-# Per-site files (/design-system, /init-brxprod).
+# Per-site files (/design-system, /brx-brief).
 # In a SITE project made from this template, delete these lines so they
 # are committed alongside the site's other notes.
 /DESIGN_SYSTEM.md
 /PROJECT_BRIEF.md
+/inspiration/
 
 .DS_Store
