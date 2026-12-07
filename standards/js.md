@@ -21,7 +21,7 @@ Every script is wrapped in an **IIFE**. Nothing leaks to the global scope.
 - **No jQuery**, no libraries unless the brief requires one. GSAP only when
   `PROJECT_BRIEF.md` › Motion says GSAP — then it loads through BRXProd's
   `gsap-loader` snippet, effects are installed through BRXProd's GSAP
-  Effects abilities (AGENTS.md › Motion), and no other loader or `<script>` tag is added.
+  Effects abilities ([motion.md](motion.md)), and no other loader or `<script>` tag is added.
 - If something genuinely must be shared, expose **one** namespaced object —
   never loose globals.
 

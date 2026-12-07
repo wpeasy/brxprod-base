@@ -150,7 +150,7 @@ the sentence-case rule in the site's default instructions.
 `novamira/execute-php`, exactly as written, not through a Bricks ability.**
 The abilities still rewrite saved CSS (moving root declarations into style
 controls and mangling nesting); CSS stored directly renders unchanged. How to
-write it, and when to switch back: AGENTS.md › Order of authority › Writing CSS.
+write it, and when to switch back: [css-writes.md](css-writes.md).
 
 - **No `@supports (display: grid)` wrapper.** That was the old workaround;
   remove it from any class or element you touch.
@@ -285,7 +285,7 @@ whichever element's children should sit on the rails.
 - **Set the class explicitly.** A child with no `brxp-rail-*` class lands on
   `content`, the narrowest rail — that is a fallback, not a choice.
 - Symmetric spans use the `brxp-rail-*` classes; asymmetric ones use ID-level
-  `%root%` CSS (AGENTS.md › Rails).
+  `%root%` CSS ([brxprod-systems.md](brxprod-systems.md) › Rails).
 
 This overrides the site's `rails` instructions where they differ.
 
@@ -346,5 +346,5 @@ disappears with it. Not in the theme style, a page, or a section.
 - [ ] Typography from the theme style; only size / weight / style variations in CSS; no `font-family` anywhere in CSS; Google Fonts installed as Bricks Custom Fonts, chosen in the theme style
 - [ ] No CSS targets a button or a link; buttons use only Size / Style / Circle / Outline
 - [ ] Element-default changes made in the theme style, only where the design needs them, and each changed key reported
-- [ ] CSS saved through execute-php, unwrapped (no `@supports`), element CSS with `#brxe-{id}` not `%root%` (AGENTS.md › Writing CSS)
+- [ ] CSS saved through execute-php, unwrapped (no `@supports`), element CSS with `#brxe-{id}` not `%root%` ([css-writes.md](css-writes.md))
 - [ ] After saving: `_cssCustom` read back matches what was sent, no style-control keys added; front end checked

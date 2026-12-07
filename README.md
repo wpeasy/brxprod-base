@@ -82,6 +82,9 @@ standards/
   php.md                  PHP standard
   html.md                 HTML semantics & accessibility standard
   navigation.md           Nav element choice + mobile menu standard
+  css-writes.md           How CSS is written to the site
+  motion.md               GSAP, Bricks Interactions and carousels
+  brxprod-systems.md      Rails, corners, animation classes, grids
   examples/               Reference Bricks builds
 .agents/skills -> .claude/skills   Same skills for Codex (symlink)
 .claude/

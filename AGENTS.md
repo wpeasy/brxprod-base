@@ -82,50 +82,11 @@ CSS* below). See *Connection* for how to run execute-php safely.
 
 ### Writing CSS — through execute-php (temporary)
 
-Bricks' abilities rewrite any `_cssCustom` they save (*Known issues*), so
-**all class and element CSS is written with `novamira/execute-php`**, unwrapped
-— no `@supports` wrapper. The rewrite lives only in the abilities
-(`Bricks\Abilities\Element_Style_Normalizer`); CSS stored directly is kept and
-rendered byte-for-byte (tested on Bricks 2.4.3, 2026-10-18).
-
-1. **Structure through the abilities, CSS through PHP.** Create classes
-   (`bricks/batch-create-global-classes`, no `_cssCustom`) and build element
-   trees as usual, then set the CSS in a separate execute-php call.
-2. **Global class CSS** lives in the `bricks_global_classes` option. Read it,
-   change only the `_cssCustom` of the named classes, write it back in the
-   same call, and bump `bricks_global_classes_timestamp`:
-
-   ```php
-   $css_by_name = array( 'site-footer' => "/* Settings */\n.site-footer{\n  …\n}" );
-   $locked  = (array) get_option( 'bricks_global_classes_locked', array() );
-   $classes = get_option( 'bricks_global_classes', array() );
-   foreach ( $classes as &$class ) {
-   	if ( isset( $css_by_name[ $class['name'] ] ) && ! in_array( $class['id'], $locked, true ) ) {
-   		$class['settings'] = is_array( $class['settings'] ?? null ) ? $class['settings'] : array();
-   		$class['settings']['_cssCustom'] = $css_by_name[ $class['name'] ];
-   	}
-   }
-   unset( $class );
-   update_option( 'bricks_global_classes', $classes );
-   update_option( 'bricks_global_classes_timestamp', time() );
-   ```
-
-   Never write a locked class (BRXProd's `brxp-*` shells, framework classes).
-   Don't do this while someone has the builder open on the site's classes — a
-   builder save writes the whole list and would overwrite yours (ask first if
-   unsure).
-3. **Element CSS** lives in the element tree's post meta. Use the area's key
-   (`\Bricks\Database::get_bricks_data_key( 'content' | 'header' | 'footer' )`),
-   change only that element's `_cssCustom`, and save with `wp_slash()`.
-   **Replace `%root%` with the real selector before saving** — `#brxe-{id}`,
-   or `#{_cssId}` when the element has one. The builder and the abilities do
-   that substitution on save; stored `%root%` is printed literally and ignored
-   by the browser.
-4. **Read it back** in the same call (the stored string must equal what you
-   sent, with no new style-control keys), then check the front end renders it.
-5. When Bricks ships a fixed normaliser, re-run the throwaway test in *Known
-   issues* through the abilities; if it passes, go back to ability writes for
-   CSS and delete this section.
+Bricks' abilities rewrite any `_cssCustom` they save. **All class and element
+CSS is written with `novamira/execute-php`, unwrapped, and read back** —
+never through an ability. **Read [standards/css-writes.md](standards/css-writes.md)
+before any CSS write**: how to write class and element CSS safely (locked
+classes, `%root%`, the open-builder risk).
 
 ## Building content — element trees, never copy/paste or HTML import
 
@@ -186,7 +147,7 @@ import, and the `brxprod` skill's pointer to it.
 - **image loading:** an image that starts inside a 1920×1080 desktop first
   screen is `loading: eager`; every image below it stays `lazy`
   ([standards/html.md](standards/html.md) › Images);
-- **read every CSS write back and compare** (*Writing CSS* › 4);
+- **read every CSS write back and compare** ([css-writes.md](standards/css-writes.md) › 4);
 - verify with `bricks/render-elements` (and `brxprod/render-frontend-html` for
   content inside nestable elements).
 
@@ -278,115 +239,19 @@ default of Nav (Nestable) for new headers:
   a11y text — in the header block's class CSS on the open state — then verify
   at phone width.
 
-### Motion — GSAP or Bricks Interactions
+### Motion and carousels
 
-The project uses **one** motion system, recorded in `PROJECT_BRIEF.md` › Motion
-(asked by `brx-plan`). If it's not recorded, ask before adding any motion.
-Never mix the two on the same element.
+**Read [standards/motion.md](standards/motion.md) before adding any motion,
+GSAP effect or sliding content.**
 
-- **Bricks Interactions:** Bricks' interactions and entrance animations
-  (`bricks:bricks-interactions`), tuned with BRXProd's tamed-animation classes
-  (*BRXProd systems*). No GSAP.
-- **GSAP:** the effects come from BRXProd's GSAP Effects library
-  (https://gsap.brxprod.com), installed **only through the plugin's
-  abilities**. First call `brxprod/get-design-instructions` (code variant) and
-  follow its "Where code goes" and "GSAP animation" sections — the plugin's
-  text wins where it differs from this one.
-  - **Never** write GSAP yourself, paste library code into a snippet, fetch
-    effect code from the website, or load GSAP from another source (CDN,
-    `npm`). The `gsap-loader` snippet provides GSAP and its plugins.
-  - **To use an effect** (nine abilities, all behind the plugin's **GSAP
-    effects** switch; the `brxprod-gsap` skill has the detail):
-    1. `brxprod/get-gsap-status` first: is the feature on, are Fluent and the
-       loader ready, which installed effects are outdated.
-    2. `brxprod/get-gsap-effects` (filter by category: buttons, text, media,
-       svg, boxes), then again with the effect `id` for its target role,
-       required inner classes, options and claims. A `container` effect goes on
-       a wrapper and animates what is inside it: its children must be real
-       elements, **never bare images** (wrap each image in a Block with the
-       **global** class `gsap-box`, created as a Bricks global class if missing; never the plain
-       "CSS classes" text box, which the editor does not show).
-    3. `brxprod/apply-gsap-effect { postId, elementId, id, options }`. It
-       installs the effect if needed (the loader, any GSAP plugin lines, the
-       effect's own Fluent snippet, and its locked global class
-       `brxp-fx-<id in lower case>` in `BRXProd Effects`, carrying the effect
-       CSS), adds the class to the element and writes the options as custom
-       attributes. **Do not create the class, write its CSS, or edit the class
-       or the snippet yourself.** One class serves every element that uses the
-       effect — never put the effect's CSS on a BEM block class or hard-code
-       BEM selectors into it. Styling (colours, sizes) is the CSS variables on
-       that class.
-    4. On a `claim_clash` reply (another effect on the element, or a page-wide
-       claim, takes over the same thing) **stop and ask the user**; retry with
-       `acknowledgeClashes` only when they agree.
-    5. Change or remove it with `set-gsap-effect-options` and
-       `remove-gsap-effect`; find where effects are used with
-       `get-gsap-effect-usage`; refresh outdated ones with
-       `update-gsap-effects`; `uninstall-gsap-effect` removes one from the
-       site and refuses while elements use it (`force` only with the user's
-       agreement). Tell the user to reload any editor tab already open on the
-       page, or its next save overwrites the change.
-    6. Verify on the front end that the effect runs and nothing flashes.
-  - **Effect not in the plugin (temporary fallback).** The plugin carries
-    only part of the library. If `get-gsap-effects` doesn't list the effect,
-    tell the user which one is missing and use the library version **only
-    with their OK**; treat it exactly like a plugin effect:
-    - read `https://gsap.brxprod.com/effects/<id>.md` (code, CSS, plugins);
-    - store the code as its own snippet, one per effect, named after it
-      (e.g. "GSAP T-01 Line Reveal"), with `brxprod/create-snippet`, under
-      [standards/js.md](standards/js.md) (IIFE, no globals), and activate it
-      (*Activating snippets*); load only the plugins it lists, through the
-      `gsap-loader` — never the library's CDN tags or `npm`;
-    - create the same `brxp-fx-<id in lower case>` class in `BRXProd
-      Effects` yourself, since no install made it: with Bricks' own ability and
-      **no CSS**, then write the effect's CSS as its `_cssCustom` through
-      execute-php (*Writing CSS*), byte-for-byte, and read it back; lock it
-      (add its id to `bricks_global_classes_locked`) if you can; assign it to
-      the element (`_cssGlobalClasses`) and write the options as custom
-      attributes. Use `.brxp-fx-<id>` as `[SELECTOR]` — never BEM selectors;
-    - keep the library's `data-gsap-init` guard and `gsap.matchMedia()`
-      reduced-motion handling;
-    - there is no `claimConflicts` data, so ask the user before stacking it
-      on an element that already has an effect.
-
-    Delete this fallback once the plugin carries the whole library.
-  - **In the Bricks editor** the effect reaches the canvas only after the
-    builder reloads, and the loader re-runs each effect's init for about 5
-    seconds there. Expect nothing until the canvas has reloaded. The loader
-    carries its own ScrollTrigger re-measure watcher; a site still on an old
-    copy of the loader (no watcher in its description in
-    `brxprod/list-snippets`) must have it re-imported — tell the user.
-  - The library is experimental, off by default and needs Fluent Snippets. If
-    an ability reports it is switched off, **stop and ask the user** to enable
-    it under BRXProd → Settings → Features → GSAP Effects — don't work around
-    it. If the abilities aren't listed, the **GSAP effects** group (Settings →
-    AI Tools → WordPress Abilities) is off: tell the user.
-  - Never for carousels, sliders or marquees — see *Carousels* below.
-
-### Carousels — Slider (Nestable) + Splide Extensions
-
-**Any sliding content** — carousels, sliders, testimonial rotators, logo
-tickers, marquees — is built with Bricks' **Slider (Nestable)**
-(`slider-nested`; load `bricks:bricks-nestable-elements`), on every project
-whatever its motion system. **Never GSAP** (not even the library's marquee
-effects) and never hand-written carousel JS.
-
-- **Install and activate BRXProd's "Splide Extensions for Slider (Nestable)"
-  snippet** first: find its id with `brxprod/list-snippets` (read its
-  description for the extensions and options it adds), `brxprod/install-snippet`
-  if missing, then activate it (*Activating snippets*).
-- **Configure through the slider's Splide custom options JSON** — the
-  extension options go there, alongside Splide's own. Check the control's key
-  and shape with `bricks/get-element-schema` for `slider-nested`; use only
-  options the snippet's description lists.
-- **Slides are Divs**, not the Block slides Bricks creates by default (the
-  no-Block rule). Keep the slider's native child structure otherwise; a looped
-  carousel puts the query on the one slide Div.
-- Styling follows the CSS standard (BEM class on the slider and slides,
-  container queries, a11y text tokens); the slider's own UI controls only for
-  what Splide needs (per-page, gap, arrows, pagination).
-- Verify on the front end: it initialises, autoplay/marquee motion respects
-  reduced motion, and arrows/pagination are keyboard-operable and labelled.
+- One motion system per project, **GSAP or Bricks Interactions**, recorded in
+  `PROJECT_BRIEF.md` › Motion (asked by `brx-plan`). Not recorded → ask.
+- **Never write GSAP yourself** or load it from elsewhere: effects are applied
+  through BRXProd's GSAP abilities. An effect the plugin lacks needs the
+  user's OK.
+- **Any sliding content** (carousel, slider, marquee, logo ticker) is Bricks'
+  Slider (Nestable) + BRXProd's Splide Extensions snippet. Never GSAP or
+  hand-written carousel JS.
 
 ## Connection — Novamira CLI, or the user's own MCP
 
@@ -476,127 +341,34 @@ by use; every leftover colour becomes an extra palette colour, root only, named
 `brxp-<spec-name>` — never Tertiary, even where the site has one; check
 contrast and get approval before writing. Steps: the `design-system` skill › *Mapping a brief's colours to the roles*.
 
-## BRXProd systems (summary — the site's design instructions are authoritative)
+## BRXProd systems
 
-All plugin classes are **locked, empty shells**. Their CSS lives in the active
-theme style's stylesheet inside `BRXP_*_START/END` fences (rails, corners) or,
-for animation/utility classes, in the class's own custom CSS. Never hand-edit
-either — fixes belong in the BRXProd plugin.
+**Read [standards/brxprod-systems.md](standards/brxprod-systems.md) before
+using rails, corners, animation classes or hand-written grids.** The site's
+design instructions are authoritative.
 
-- **Rails** — `brxp-rails` on the Section/Container makes a grid with named lines
-  `full / layout / breakout / wide / content` (each `-start` / `-end`). Without
-  a class, children land on `content` — the narrowest rail — so never rely on
-  that default.
-  - **Start wide, then step inwards.** `layout` is the site box width (the
-    same as the Bricks container width) and is the **default for section
-    content**: card grids, CTAs, feature rows, media, headers of a section —
-    give them `brxp-rail-layout` explicitly. Step in to `breakout` / `wide` /
-    `content` only for content that should be narrower than the site box
-    (long-form text, a centred intro, a quote); `content` is for reading-width
-    text. Never start narrow and widen. This overrides the site's `rails`
-    instructions where they differ.
-  - **Symmetric span** → the utility class only:
-    `brxp-rail-{content|wide|breakout|layout|full}`. No width, max-width or
-    negative margin. `brxp-rail-full` strips inline padding; compose
-    `brxp-gutter-{x|left|right}` back on for edge protection.
-  - **Asymmetric span** → ID-level CSS on the element, never a new class:
-    `%root%{ grid-column-start: content-start; grid-column-end: full-end; }`.
-  - Widths: `--brxp-{content,wide,breakout,layout}-width`, `--brxp-page-gutter`;
-    the rails converge fluidly as the viewport narrows.
-  - Background media: `brxp-has-bg-media` + child `brxp-has-bg-media__media`
-    (child hidden from assistive tech).
-- **Corners** — `brxp-inverted-radius-{corner}-*`: a mask scoop into the element;
-  all four at once is fine; `-horizontal`/`-vertical` are aliases (use one); tune
-  `--inverted-radius`; no colour variable. `brxp-outset-radius-{corner}-{horizontal|vertical}`:
-  a pseudo-element flare into the parent (`-horizontal` = `::before`,
-  `-vertical` = `::after`), so **max two per element**, one of each; tune
-  `--outset-radius` and `--outset-color` (match the element's background) in the
-  element's own `%root%`.
-- **Tamed animations** — the theme stylesheet rewrites Bricks' animation
-  keyframes to read `--brxp-distance` / `--brxp-rotate`, forces
-  `.brx-animated { animation-duration: var(--brxp-duration) }`, adds
-  `@keyframes brxpCompound` (driven by `--brxp-compound-{x,y,scale,rotate}`) and
-  reduced-motion handling. Size tiers are global vars
-  `--brxp-{distance,rotate,duration}--{s,m,l,xl}`, chosen per element with
-  `brxp-animation-{distance|rotate|duration}--*` and
-  `brxp-animation-compound-*` classes. `brxp-animation-stagger-{duration|delay}`
-  on a parent staggers its children (step via `brxp-animation-stagger-step--*ms`),
-  indexed by `--brx-entry-index` else `sibling-index() - 1`.
-- **Animation snippets** (bundled; install with `brxprod/install-snippet`, they
-  land as Fluent Snippets drafts — activate them when the page needs them,
-  per *JavaScript & PHP standards* › Activating snippets):
-  `fadein-fix` (JS — hides fadeIn*/Compound enter-view elements until Bricks'
-  trigger point, fades them out on exit, sets `--brx-entry-index` per entering
-  batch) and `register-compound-animation` (PHP — adds "Compound" to the
-  builder's Animation Type list). Without them Compound can't be picked and
-  fade-ins can flash.
-- **GSAP effect classes** — `brxp-fx-<effect-id>` (lower case), one global class
-  per installed effect carrying its CSS (*Motion* › GSAP). Reuse it on any
-  element that should get the effect.
-- **Grids** — hand-written layout grids match the Grid Builder format (see the
-  site's `grids` instructions): `/* abp-grid:start */` fence on the grid's ID
-  CSS, placement by `> :nth-child(N)`, containment via `:has(> #id)`.
+- All `brxp-*` classes are **locked shells — never hand-edit them or their
+  CSS**; fixes belong in the BRXProd plugin.
+- On rails, section content starts on **`brxp-rail-layout`** and steps inwards;
+  never rely on the default (`content`, the narrowest). This overrides the
+  site's `rails` instructions.
 
 ## CSS standards
 
 **Read [standards/css.md](standards/css.md) before writing any class, label or
 CSS.** Reference build: [standards/examples/test-card.bricks.json](standards/examples/test-card.bricks.json).
-In short:
+Never:
 
-- BEM classes; nested blocks are new blocks marked `_abpBemMeta.bemAction: "skip"`
-  (in the builder — abilities can't write it, see *Known issues*).
-- Atomic components are **generic and structural**: one `card`, not
-  `product-card` / `feature-card` / `person-card`. Visual variants are
-  modifiers (`card--feature`); a different element tree is a version
-  (`card-v2`). Purpose goes in the label comment (`Card (Product)`). Reuse an
-  existing block before creating one.
-- Labels = the BEM segment in **Title Case** ("Test Card", "Content"); bracket
-  comments `()` `[]` `{}` ignored. Overrides the site default's sentence case.
-- All component CSS in the **block's** global class (literal `.block` selector);
-  element classes stay empty.
-- **Write CSS through execute-php, unwrapped** — not through the abilities,
-  which rewrite it (*Writing CSS*, *Known issues*). No `@supports` wrapper.
-- One `/* Settings */` block: `--_block__element-prop: var(--block__element-prop, token)`;
-  rules use only `--_` vars. **Modifiers only set the public vars** — structural
-  variants become variables too.
-- Element rules flat; nest only states, pseudo-elements and `@container`.
-- **Text colour is always the a11y token for its background** —
-  `--brxp-a11y-{colour}[-{l|d}-N]-text` (body, headings, muted text, labels,
-  prices, button and link text). Brand colours are for backgrounds, borders and
-  decoration only; hierarchy comes from size/weight, never a "muted" shade.
-- **No CSS for buttons or links** — they take their look from the Button
-  controls and the theme style's defaults (above).
-- **Typography comes from the theme style's Typography settings** wherever
-  possible; a needed variation (size, weight, style) is set in the block's
-  class CSS. **Never `font-family` in CSS** — families come only from the theme
-  style, so they stay consistent.
-- **Google Fonts are installed as Bricks Custom Fonts** (files on the site, a
-  face per weight/style used — never Google's CDN or Bricks' Google Fonts
-  list); family and weights are then selected in Bricks' UI settings, which
-  output the CSS.
-- **Never `@media`**: `:has(> .block){container-type:inline-size}` + nested
-  `@container (inline-size <= Npx)`, literal px, widest first.
-- Use **BRXProd CSS Patterns** verbatim when one fits — e.g. a sticky header
-  template gets the `sticky-header` pattern in its top element's CSS (needs the
-  `header-height` snippet active).
+- style a button or link with CSS, or write `font-family` in CSS;
+- use `@media` (container queries only);
+- use a brand colour for text (use the `--brxp-a11y-*-text` token);
+- invent a token name the site doesn't have.
 
 ## HTML semantics & accessibility
 
 **Read [standards/html.md](standards/html.md) before building any element
-tree.** Tags are chosen for what the content *is* (Bricks `tag`, or
-`tag: "custom"` + `customTag` for `dl`/`dt`/`dd`/`time`/`blockquote`…;
-attributes via `_attributes`). In short:
-
-- collections → `ul`/`ol` > `li`; term/value pairs → `dl` > `dt`/`dd`;
-  self-contained items → `article`; quotes → `figure` > `blockquote` +
-  `figcaption`; dates → `time datetime`; contact → `address`; data → `table`.
-- one `h1`, no skipped levels; Basic Text is a `div` by default — set `p`.
-- Bricks provides `<main id="brx-content">` — never add another `main`, nor
-  duplicate a landmark Bricks' header/footer wrappers output; every `nav` and
-  `section` is named (`aria-label` / `aria-labelledby`).
-- links navigate, buttons act; native elements before ARIA roles; decorative
-  media `aria-hidden`; state via `aria-*`; WCAG 2.2 AA (contrast, keyboard,
-  focus, reduced motion).
+tree or uploading images.** Tags match what the content is; one `h1`; never
+add a second `main`; WCAG 2.2 AA.
 
 ## JavaScript & PHP standards
 
@@ -633,25 +405,9 @@ enqueue assets. Stored as a snippet and activated per the rule above.
 
 ## Known issues
 
-- **Bricks 2.4.2 / 2.4.3 rewrite CSS written through the abilities.** Every
-  `_cssCustom` saved by an ability (element or global class) passes a
-  normaliser that ignores the "sync Custom CSS ↔ style controls" setting —
-  moving root declarations into style controls — and cannot parse CSS nesting,
-  corrupting `&:hover`, nested `@container` and nested selectors (unbalanced
-  braces, wrong values) while the save still reports `ok: true`.
-  On 2026-10-16 Bricks 2.4.3 still rewrote unwrapped CSS (root
-  `display`/`gap`/`padding`/`color` moved into style controls; `&:hover` →
-  `&: hover`, `&::before` → `&: :before`; `@container` braces dropped).
-  **Workaround: write `_cssCustom` through execute-php** (*Order of authority*
-  › Writing CSS). The rewrite is only in the abilities' write path; CSS stored
-  directly renders unchanged. (The previous workaround — wrapping all CSS in
-  `@supports (display: grid) { … }` so the normaliser skipped it — is retired;
-  unwrap any CSS still carrying it when you next touch that class.)
-  **Re-test when Bricks updates:** through the abilities, save a throwaway
-  class with unwrapped CSS containing root declarations, `&:hover`,
-  `&::before` and a nested `@container`; read it back; delete it. If it comes
-  back byte-identical with no style-control keys, go back to ability writes
-  for CSS, delete *Writing CSS*, and remove this entry.
+- **Bricks 2.4.2 / 2.4.3 rewrite CSS written through the abilities** — write
+  CSS through execute-php ([standards/css-writes.md](standards/css-writes.md),
+  which has the details and the re-test).
 - **Bricks 2.4.2's element validator rejects `settings._abpBemMeta`**
   ("Expected a registered setting for the 'div' element") on ability writes
   (`create-post`, `set-page-elements`…), so the nested-block
