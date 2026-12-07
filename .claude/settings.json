@@ -6,7 +6,9 @@
       "Bash(sh .claude/skills/brx-setup/scripts/install-skills.sh)",
       "Bash(sh .claude/skills/brx-setup/scripts/install-bricks-skills.sh)",
       "Bash(python3 .claude/skills/brx-setup/scripts/status.py)",
-      "Bash(python3 .claude/skills/brx-setup/scripts/status.py --json)"
+      "Bash(python3 .claude/skills/brx-setup/scripts/status.py --json)",
+      "Bash(node .claude/skills/brx-mood/scripts/number.mjs:*)",
+      "Bash(node .claude/skills/brx-mood/scripts/contrast.mjs:*)"
     ]
   }
 }

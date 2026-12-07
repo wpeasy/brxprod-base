@@ -13,6 +13,7 @@
 
 - [ ] Setup (`/brx-setup`)
 - [ ] Brief (`/brx-brief`)
+- [ ] Mood board (`/brx-mood`, optional)
 - [ ] Design (`/brx-design`)
 - [ ] Plan (`/brx-plan`)
 

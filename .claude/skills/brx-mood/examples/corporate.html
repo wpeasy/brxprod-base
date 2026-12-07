@@ -1,0 +1,419 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<title>Walter Legal mood board: Corporate</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..700&amp;family=Playfair+Display:ital,wght@0,400..800;1,400..800&amp;display=swap">
+<style>
+@page { size: 1280px 720px; margin: 0; }
+:root{
+  --c1:#12263F;--c2:#B8924A;--c3:#F6F1E7;--c4:#5B7B6F;--c5:#E4E9EE;--c6:#9B2C2C;
+  --ink:#0B1726;--navy:#12263F;--lift:#1A3452;
+  --gold:#B8924A;--gold-text:#C59E57;--parch:#F6F1E7;--muted:#A9B8C9;--euc:#5B7B6F;--euc-text:#89AA9D;--err-text:#F88179;--line:#243850;
+  --bg:var(--ink);--fg:var(--parch);--card:var(--navy);--card-2:var(--lift);
+  --head:"Playfair Display","Iowan Old Style","Palatino","Georgia",serif;
+  --body:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:ui-monospace,"SF Mono",Menlo,monospace}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:17px;line-height:1.5}
+.page{width:1280px;height:720px;position:relative;overflow:hidden;break-after:page;page-break-after:always;padding:56px 64px;background:var(--bg)}
+.page::before{content:"";position:absolute;right:-180px;top:-220px;width:620px;height:620px;border-radius:50%;background:radial-gradient(closest-side,rgba(184,146,74,.16),transparent);pointer-events:none}
+.kicker{font-family:var(--mono);font-weight:500;font-size:12.5px;letter-spacing:.24em;text-transform:uppercase;color:var(--gold-text);display:flex;align-items:center;gap:14px}
+.kicker::after{content:"";width:64px;height:2px;background:var(--gold);border-radius:2px}
+h1,h2,h3{font-family:var(--head);font-weight:700;line-height:1.05;letter-spacing:-.005em}
+h2{font-size:54px;margin:14px 0 26px;max-width:15em}h3{font-size:25px;margin-bottom:8px}
+em{font-style:italic;color:var(--gold-text);font-weight:600}
+p{max-width:60ch;color:var(--muted)}p b{color:var(--parch)}
+.mono{font-family:var(--mono)}
+.foot{position:absolute;left:64px;right:64px;bottom:24px;display:flex;justify-content:space-between;font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);border-top:1px solid var(--line);padding-top:12px}
+.cols{display:grid;gap:28px}.c2{grid-template-columns:1fr 1fr}.c3{grid-template-columns:repeat(3,1fr)}.c4{grid-template-columns:repeat(4,1fr)}
+.card{background:var(--card);border-radius:10px;padding:22px;border:1px solid var(--line)}
+.pill{display:inline-block;font-family:var(--mono);font-weight:500;font-size:12.5px;letter-spacing:.12em;text-transform:uppercase;padding:6px 14px;border-radius:999px;border:1.5px solid currentColor;margin:0 8px 8px 0}
+.tag{display:inline-block;font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;padding:2px 8px;border-radius:5px;background:#ffe9a8;color:#1a1a1a;vertical-align:middle}
+ul.plain{list-style:none}ul.plain li{padding:8px 0;border-bottom:1px solid var(--line);color:var(--parch)}ul.plain li:last-child{border:0}
+.rule{height:2px;width:100%;background:linear-gradient(90deg,var(--gold),var(--gold) 70%,transparent);border-radius:2px}
+.btn{display:inline-block;font-family:var(--body);font-weight:600;letter-spacing:.01em;font-size:15px;padding:13px 22px;border-radius:6px}
+.btn--p{background:var(--gold);color:var(--ink)}
+.btn--s{border:1.5px solid var(--parch);color:var(--parch)}
+.field{background:var(--lift);border:1px solid var(--line);border-radius:6px;padding:11px 13px;color:var(--muted);font-size:14px}
+.sw{border-radius:10px;overflow:hidden;background:var(--card);border:1px solid var(--line)}
+.sw__chip{height:118px;display:flex;align-items:flex-end;padding:12px 14px;font-family:var(--head);font-weight:700;font-size:22px}
+.sw__meta{padding:10px 14px;font-family:var(--mono);font-size:11px;line-height:1.6;color:var(--muted)}
+.sw--s .sw__chip{height:70px;font-size:16px}
+.sw--s .sw__meta{padding:8px 12px;font-size:10.5px}
+.cp{display:grid;grid-template-columns:auto 1fr auto;gap:8px 14px;align-items:center;font-family:var(--mono);font-size:12.5px;color:var(--parch)}
+.dot{width:30px;height:30px;border-radius:6px;display:grid;place-items:center;font-weight:700;font-size:14px;font-family:var(--head);border:1px solid var(--line)}
+.pass{color:var(--euc-text)}.warn{color:#e2b04a}.fail{color:var(--err-text)}
+.mini{border-radius:12px;overflow:hidden;position:relative;border:1px solid var(--line);height:560px;margin-top:14px;background:var(--ink)}
+.lockup{display:flex;align-items:center;gap:12px}
+.lockup b{display:block;font-family:var(--head);font-size:26px;line-height:1;color:var(--parch)}
+.lockup i{display:block;font-style:normal;font-family:var(--body);font-weight:600;font-size:9px;letter-spacing:.28em;color:var(--gold-text);margin-top:5px}
+.grade{position:relative;overflow:hidden;border-radius:10px}
+.grade img{width:100%;height:100%;object-fit:cover;filter:saturate(.35) contrast(1.05) brightness(.85)}
+.grade::after{content:"";position:absolute;inset:0;background:linear-gradient(160deg,rgba(18,38,63,.78),rgba(184,146,74,.22));mix-blend-mode:multiply}
+.grade::before{content:"";position:absolute;inset:0;z-index:2;box-shadow:inset 0 0 0 1px rgba(246,241,231,.1);border-radius:10px}
+.ph{position:absolute;left:10px;top:10px;z-index:3}
+.ledger{font-family:var(--body)}
+.ledger .row{display:flex;align-items:baseline;gap:10px;padding:11px 0;border-bottom:1px solid var(--line)}
+.ledger .row span.n{color:var(--parch);font-size:16px}
+.ledger .row span.d{flex:1;border-bottom:1.5px dotted #3a5170;transform:translateY(-4px)}
+.ledger .row span.p{font-family:var(--head);font-weight:700;font-size:26px;color:var(--parch);font-variant-numeric:lining-nums tabular-nums}
+.ledger .row span.p small{font-family:var(--mono);font-size:10px;letter-spacing:.14em;color:var(--gold-text);margin-right:6px;text-transform:uppercase;font-weight:500}
+.shot{margin:0}.shot img{width:100%;height:auto;border-radius:10px;border:1px solid var(--line)}.shot figcaption{margin-top:10px;font-family:var(--mono);font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+
+/* ---- Corporate variant: flat, ordered, badges ---- */
+:root{--head:"Playfair Display","Iowan Old Style",Georgia,serif}
+.page{border-top:5px solid var(--gold);background:var(--bg)}
+.page::before{display:none}
+.page::after{content:"WALTER LEGAL · MOOD BOARD · CORPORATE";position:absolute;right:64px;top:30px;font-family:var(--mono);font-size:10.5px;letter-spacing:.2em;color:#6f8399}
+.cover::after{display:none}
+em{font-style:normal;color:var(--gold-text);font-weight:700}
+.kicker::after{width:40px;height:1px}
+.card,.sw,.shot img,.field,.grade,.mini,.pill{border-radius:6px}
+.card{background:#0f2036;border:1px solid var(--line)}
+.pill{font-family:var(--body);font-weight:600;font-size:12.5px;letter-spacing:.02em;text-transform:none;padding:6px 12px;border-width:1px;background:#102138}
+.sw__chip{height:100px}
+.rule{height:1px;background:var(--gold)}
+.foot{border-top:1px solid #1d3047}
+.badges,.stackb{display:flex;flex-wrap:wrap;gap:10px}
+.stackb{margin-top:12px}.lab{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+.badge{display:inline-flex;align-items:center;gap:8px;font-family:var(--body);font-weight:600;font-size:12.5px;letter-spacing:.01em;padding:7px 12px 7px 10px;border:1px solid #2a4260;background:#102138;border-radius:6px;color:var(--parch);white-space:nowrap}
+.badge svg{width:16px;height:16px;flex:none;stroke:var(--gold-text);fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.badge small{font-family:var(--mono);font-size:9px;letter-spacing:.12em;text-transform:uppercase;background:#ffe9a8;color:#1a1a1a;padding:1px 6px;border-radius:4px;font-weight:500}
+.cover{padding:56px 64px;background:var(--bg)}
+.cv-left{position:absolute;left:64px;top:150px;width:760px}
+.cv-left h1{font-size:84px;white-space:nowrap;line-height:1;margin:22px 0 0;letter-spacing:-.015em}
+.cv-right{position:absolute;right:64px;top:170px;width:330px;display:grid;gap:14px}
+.kpi{background:#0f2036;border:1px solid var(--line);border-left:3px solid var(--gold);border-radius:6px;padding:18px 22px}
+.kpi__n{font-family:var(--head);font-weight:700;font-size:54px;line-height:1;color:var(--parch)}.kpi__n span{font-size:22px;color:var(--muted);font-weight:600}
+.kpi__l{font-size:13.5px;color:var(--muted);margin-top:8px}
+.trustbar{display:grid;grid-template-columns:repeat(4,1fr);margin-top:20px;border:1px solid var(--line);border-radius:6px;background:#0f2036}
+.trustbar>div{display:grid;grid-template-columns:28px 1fr;column-gap:12px;padding:16px 20px;border-right:1px solid var(--line)}
+.trustbar>div:last-child{border:0}
+.trustbar svg{width:24px;height:24px;grid-row:span 2;stroke:var(--gold-text);fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.trustbar b{font-size:15px;color:var(--parch)}.trustbar span{font-size:12.5px;color:var(--muted)}
+
+
+/* ---- Cards slides ---- */
+.cardsl .cd{border-radius:10px;border:1px solid var(--line);overflow:hidden;display:flex;flex-direction:column;position:relative;isolation:isolate;min-height:0}
+.cardsl .cd__media{position:relative;aspect-ratio:2.6/1;flex:none}
+.cardsl .cd__media .grade{width:100%;height:100%;border-radius:0}
+.cardsl .cd__body{padding:14px 16px 16px;display:grid;gap:6px;align-content:start;flex:1}
+.cardsl .cd__tag{justify-self:start;font-family:var(--mono);font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;padding:2px 8px;border-radius:4px;background:#1f3b5c;color:var(--gold-text)}
+.cardsl .cd__title{font-family:var(--head);font-weight:700;font-size:19px;line-height:1.12;color:var(--parch)}
+.cardsl .cd__sub{font-size:12px;line-height:1.45;color:var(--muted);max-width:none}
+.cardsl .cd__link{font-size:12px;font-weight:600;color:var(--gold-text);display:inline-flex;align-items:center;gap:6px;margin-top:4px}
+.cardsl .cd__btn{justify-self:start;margin-top:4px;font-size:12px;font-weight:600;padding:8px 14px;border-radius:6px;background:var(--gold);color:var(--ink)}
+.cardsl .cd__btn.o{background:transparent;color:var(--parch);border:1.5px solid var(--parch);padding:6.5px 12.5px}
+.cardsl .cd__price{font-family:var(--head);font-weight:700;font-size:24px;color:var(--parch);margin-top:2px}
+.cardsl .cd__price small{font-family:var(--mono);font-size:9px;letter-spacing:.14em;color:var(--gold-text);text-transform:uppercase;margin-right:5px;font-weight:500}
+.cardsl .cd-ico{width:26px;height:26px;stroke:var(--gold-text);fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.cardsl .cd__big{font-family:var(--head);font-weight:700;font-size:44px;line-height:1;color:var(--parch)}
+.cardsl .cd__q{font-family:var(--head);font-style:italic;font-size:15px;line-height:1.4;color:var(--parch)}
+.cardsl .cd__face{width:54px;height:54px;border-radius:50%;border:1.5px dashed var(--gold);display:grid;place-items:center;font-family:var(--mono);font-size:8px;letter-spacing:.1em;color:var(--gold-text);text-transform:uppercase;text-align:center;line-height:1.2}
+.cardsl .cd__field{background:rgba(11,23,38,.55);border:1px solid var(--line);border-radius:6px;padding:7px 10px;font-size:11.5px;color:var(--muted)}
+.cardsl .cd__cap{font-family:var(--mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-top:7px}
+/* surfaces */
+.cardsl .s-ink{background:#0B1726}
+.cardsl .s-navy{background:#12263F}
+.cardsl .s-lift{background:#1A3452;border-color:#2b4a6c;border-top:2px solid var(--gold)}
+.cardsl .s-parch{background:#F6F1E7;border-color:#e3dccb}
+.cardsl .s-parch .cd__title{color:#12263F}.cardsl .s-parch .cd__sub{color:#4a5b70}.cardsl .s-parch .cd__tag{background:#12263F;color:#C59E57}.cardsl .s-parch .cd__price{color:#12263F}.cardsl .s-parch .cd__price small{color:#8a6a2c}.cardsl .s-parch .cd__link{color:#12263F;text-decoration:underline;text-underline-offset:3px}
+.cardsl .s-brass{background:transparent;border:1.5px solid var(--gold)}
+.cardsl .s-grad{background:linear-gradient(160deg,#1f3d60,#0B1726)}
+.cardsl .s-photo{background:#0B1726}
+.cardsl .s-photo .cd__bg{position:absolute;inset:0;z-index:-2;background-size:cover;background-position:center;filter:grayscale(1) contrast(1.6) brightness(.7)}
+.cardsl .s-photo::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(11,23,38,.35),rgba(11,23,38,.88) 70%)}
+.cardsl .s-photo .cd__body{align-content:end}
+.cardsl .s-lin{background:#12263F;background-image:repeating-linear-gradient(0deg,rgba(246,241,231,.05) 0 1px,transparent 1px 4px),repeating-linear-gradient(90deg,rgba(246,241,231,.05) 0 1px,transparent 1px 4px)}
+.cardsl .s-dots{background:#12263F;background-image:radial-gradient(rgba(197,158,87,.4) 1px,transparent 1.4px);background-size:16px 16px}
+.cardsl .grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.cardsl .grid6{display:grid;grid-template-columns:repeat(6,1fr);gap:14px}
+.cardsl .span3{grid-column:span 3}.cardsl .span2{grid-column:span 2}.cardsl .span4{grid-column:span 4}
+.cardsl .hcard{flex-direction:row}.cardsl .hcard .cd__media{aspect-ratio:auto;width:42%}.cardsl .hcard .cd__media .grade{height:100%}
+
+.cv-corporate .cd{border-radius:6px}
+.cv-corporate .cd__title{font-size:18px}
+.cv-corporate .s-lift{border-top:1px solid #2b4a6c;border-left:3px solid var(--gold)}
+.cv-corporate .cd__tag{background:#102138;border:1px solid #2a4260;font-family:var(--body);font-weight:600;font-size:10.5px;letter-spacing:.02em;text-transform:none;padding:3px 9px;border-radius:6px;color:var(--parch)}
+.cv-corporate .kpi-card{border-left:3px solid var(--gold)}
+
+</style>
+</head>
+<body data-kinds="cd card kpi badge btn ledger lockup grade rule pill" data-ref-next="53">
+
+<!-- 1 COVER -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/><path d="M8.5 12l2.5 2.5L15.5 10"/></symbol>
+<symbol id="i-tag" viewBox="0 0 24 24"><path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1.2"/></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+<symbol id="i-doc" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h6"/></symbol>
+<symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4.5 4-6.5 8-6.5s7 2 8 6.5"/></symbol>
+<symbol id="i-cal" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></symbol>
+<symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A15 15 0 0 1 3 6a2 2 0 0 1 2-2z"/></symbol>
+<symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 16.8 6.6 19.7l1.1-6.1L3.2 9.4l6.1-.8z"/></symbol>
+<symbol id="i-people" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><circle cx="17" cy="9" r="2.5"/><path d="M2.5 20c.8-4 3.2-6 6.5-6s5.7 2 6.5 6M16 14.5c3 0 4.8 1.8 5.5 5"/></symbol>
+<symbol id="i-badge" viewBox="0 0 24 24"><circle cx="12" cy="9" r="5.5"/><path d="M8.5 13.5L7 21l5-2.5L17 21l-1.5-7.5"/></symbol>
+</defs></svg><section class="page cover">
+  <div data-ref="1" class="lockup"><img src="assets/logo/walter-legal-monogram.svg" width="56" height="56" alt=""><span><b>Walter Legal</b><i>WILLS · PROPERTY · FAMILY</i></span></div>
+  <div class="cv-left">
+    <span class="kicker">Mood board · Corporate · Draft 1 · 8 November 2026</span>
+    <h1>Plain-English law.<br><em>Fixed fees.</em></h1>
+    <p style="font-size:19px;margin:20px 0 26px;max-width:36ch">A clean, ordered, corporate look for a boutique Parramatta firm: lots of air, a strict grid and small badges that say who we are and what we promise.</p>
+    <div class="badges"><span data-ref="2" class="badge "><svg><use href="#i-tag"/></svg>Fixed fees up front</span><span data-ref="3" class="badge "><svg><use href="#i-clock"/></svg>Same-day callbacks</span><span data-ref="4" class="badge "><svg><use href="#i-doc"/></svg>Plain-English documents</span><span data-ref="5" class="badge "><svg><use href="#i-cal"/></svg>Evening &amp; Saturday</span></div>
+  </div>
+  <div class="cv-right">
+    <div data-ref="6" class="kpi"><div class="kpi__n">4.9<span>/5</span></div><div class="kpi__l">Google rating · 18 reviews <span class="tag">Confirm</span></div></div>
+    <div data-ref="7" class="kpi"><div class="kpi__n">2014</div><div class="kpi__l">Walter Legal opens its doors</div></div>
+    <div data-ref="8" class="kpi"><div class="kpi__n">15<span> min</span></div><div class="kpi__l">Free first call, no obligation</div></div>
+  </div>
+</section>
+
+<section class="page">
+  <span class="kicker">01 · Brand idea</span>
+  <h2>The <em>signature line</em>.</h2>
+  <div class="cols c2" style="gap:56px">
+    <div>
+      <p><b>The firm:</b> Maeve Durgan left a large city firm in 2014 because friends and family told her they could not afford a lawyer, or could not understand what they were signing. Plain English, a fair fixed price, one lawyer from first call to the end.</p>
+      <p style="margin-top:16px"><b>The idea:</b> the logo's thin brass rule under the W, "like a signature line". We let it escape the logo: it draws under headings, divides sections and becomes the rows of the fee ledger. It says the two things clients want from the firm: <b>you can see the price</b> and <b>you will know what you are signing</b>.</p>
+      <p style="margin-top:16px">Dark because the logo already lives on navy. Think a lawyer's room after hours: a lamp, a desk, warm brass, and nothing shouting.</p>
+      <div style="margin-top:26px">
+        <span data-ref="9" class="pill" style="color:var(--gold-text)">Trusted</span><span data-ref="10" class="pill" style="color:var(--parch)">Clear</span><span data-ref="11" class="pill" style="color:var(--euc-text)">Human</span><span data-ref="12" class="pill" style="color:var(--muted)">Never stuffy</span>
+      </div>
+    </div>
+    <div class="cols c2" style="gap:20px;align-content:start">
+      <div data-ref="13" class="card"><h3 style="color:var(--euc-text)">We are</h3><ul class="plain" style="font-size:15.5px"><li>Boutique, in Parramatta</li><li>Plain-English, fixed-fee</li><li>Calm about big moments</li><li>Open on Saturdays and two evenings</li></ul></div>
+      <div data-ref="14" class="card"><h3 style="color:var(--err-text)">We are not</h3><ul class="plain" style="font-size:15.5px"><li>Latin phrases and long sentences</li><li>Stock handshakes and gavels</li><li>Promising outcomes</li><li>Comparing prices with other firms</li></ul></div>
+    </div>
+  </div>
+  <div class="foot"><span>Walter Legal</span><span>WP Easy · 02</span></div>
+</section>
+
+<!-- 3 COLOUR -->
+<section class="page">
+  <span class="kicker">02 · Colour</span>
+  <h2 style="margin-bottom:20px">Navy first, brass <em>sparingly</em>.</h2>
+  <div class="cols" style="grid-template-columns:repeat(6,1fr);gap:14px">
+    <div class="sw"><div class="sw__chip" style="background:#12263F;color:#F6F1E7;border-bottom:1px solid var(--line)">Chambers Navy</div><div class="sw__meta">#12263F<br>oklch(0.27 0.05 255)<br>Brand main · panels</div></div>
+    <div class="sw"><div class="sw__chip" style="background:#B8924A;color:#0B1726">Brass Gold</div><div class="sw__meta">#B8924A<br>oklch(0.68 0.10 82)<br>Accent · rules · button</div></div>
+    <div class="sw"><div class="sw__chip" style="background:#F6F1E7;color:#12263F">Parchment</div><div class="sw__meta">#F6F1E7<br>oklch(0.96 0.01 85)<br>Text on dark</div></div>
+    <div class="sw"><div class="sw__chip" style="background:#5B7B6F;color:#F6F1E7">Eucalypt</div><div class="sw__meta">#5B7B6F<br>oklch(0.55 0.04 170)<br>Calm · success (fills)</div></div>
+    <div class="sw"><div class="sw__chip" style="background:#E4E9EE;color:#12263F">Mist</div><div class="sw__meta">#E4E9EE<br>oklch(0.93 0.01 248)<br>Dividers · rare panels</div></div>
+    <div class="sw"><div class="sw__chip" style="background:#9B2C2C;color:#F6F1E7">Signal Red</div><div class="sw__meta">#9B2C2C<br>oklch(0.47 0.15 25)<br>Errors only (fills)</div></div>
+  </div>
+  <div style="margin:18px 0 8px"><span class="mono" style="font-size:11.5px;letter-spacing:.18em;color:var(--gold-text)">ADDED FOR THE DARK THEME <span class="tag">Confirm</span></span></div>
+  <div class="cols" style="grid-template-columns:repeat(6,1fr);gap:14px">
+    <div class="sw sw--s"><div class="sw__chip" style="background:#0B1726;color:#F6F1E7;border-bottom:1px solid var(--line)">Ink</div><div class="sw__meta">#0B1726 · page</div></div>
+    <div class="sw sw--s"><div class="sw__chip" style="background:#1A3452;color:#F6F1E7">Navy Lift</div><div class="sw__meta">#1A3452 · raised card</div></div>
+    <div class="sw sw--s"><div class="sw__chip" style="background:#C59E57;color:#0B1726">Brass Light</div><div class="sw__meta">#C59E57 · gold text on cards</div></div>
+    <div class="sw sw--s"><div class="sw__chip" style="background:#89AA9D;color:#0B1726">Eucalypt Light</div><div class="sw__meta">#89AA9D · eucalypt text</div></div>
+    <div class="sw sw--s"><div class="sw__chip" style="background:#A9B8C9;color:#0B1726">Text Muted</div><div class="sw__meta">#A9B8C9 · captions</div></div>
+    <div class="sw sw--s"><div class="sw__chip" style="background:#F88179;color:#0B1726">Error Light</div><div class="sw__meta">#F88179 · error text</div></div>
+  </div>
+  <div class="cols" style="grid-template-columns:1.1fr 1fr;gap:40px;margin-top:20px">
+    <div style="display:flex;height:40px;border-radius:8px;overflow:hidden;border:1px solid var(--line)"><span style="width:46%;background:#0B1726"></span><span style="width:30%;background:#12263F"></span><span style="width:10%;background:#1A3452"></span><span style="width:10%;background:#F6F1E7"></span><span style="width:4%;background:#B8924A"></span></div>
+    <p style="font-size:14px;max-width:none">Navy and ink about 80% of any layout (the guide's navy-and-parchment rule, turned over), parchment for type, brass for emphasis only.</p>
+  </div>
+  <div class="foot"><span>Hex and OKLCH from tools/contrast.mjs</span><span>WP Easy · 03</span></div>
+</section>
+
+<!-- 4 TYPOGRAPHY -->
+<section class="page">
+  <span class="kicker">03 · Typography</span>
+  <div class="cols" style="grid-template-columns:1.25fr 1fr;gap:48px;margin-top:22px">
+    <div>
+      <div class="mono" style="font-size:11.5px;letter-spacing:.18em;color:var(--muted)">HEADINGS · PLAYFAIR DISPLAY SEMIBOLD, BOLD</div>
+      <div style="font-family:var(--head);font-weight:700;font-size:118px;line-height:1;color:var(--parch);margin:4px 0 8px">Aa <em style="font-size:118px">Bb</em> 450</div>
+      <div style="font-family:var(--head);font-weight:700;font-size:42px;line-height:1.1">Wills made <em>simple</em>.</div>
+      <div class="mono" style="font-size:11.5px;letter-spacing:.18em;color:var(--muted);margin-top:24px">BODY · INTER REGULAR, SEMIBOLD</div>
+      <p style="font-size:19px;margin-top:6px;color:var(--parch)">We listen, tell you honestly whether we can help, explain the likely steps and give you the fixed fee. No obligation and no hard sell.</p>
+    </div>
+    <div data-ref="15" class="card" style="align-self:start"><h3>Rules</h3>
+      <ul class="plain" style="font-size:15px">
+        <li><b>Status:</b> downloaded with the client's approval and self-hosted (variable woff2, latin and latin-ext). This page uses the real fonts.</li>
+        <li>As built: page heading 32 to 52px, section heading 26 to 36px, card title 20 to 24px, body 17px, buttons and labels 15px. Kickers in mono, caps, tracked.</li>
+        <li>Fees in Playfair with lining, tabular numerals.</li>
+        <li>One italic gold word per heading <span class="tag">Confirm</span></li>
+        <li>Fallbacks: Iowan Old Style, Georgia · system-ui, Segoe UI</li>
+      </ul></div>
+  </div>
+  <div class="foot"><span>Playfair Display and Inter: free, Google Fonts (open licence)</span><span>WP Easy · 04</span></div>
+</section>
+
+<!-- 5 LOGO AND ICONS -->
+<section class="page">
+  <span class="kicker">04 · Logo and icons</span>
+  <h2 style="margin-bottom:18px">Already made for the dark.</h2>
+  <div class="cols" style="grid-template-columns:1.3fr 1fr 1fr;gap:20px">
+    <div data-ref="16" class="card" style="display:grid;place-items:center;height:200px;background:#12263F"><img src="assets/logo/walter-legal-logo-reversed.png" width="330" alt="Full logo, reversed on navy"></div>
+    <div data-ref="17" class="card" style="display:grid;place-items:center;height:200px;background:#0B1726"><img src="assets/logo/walter-legal-monogram.svg" width="130" alt="Monogram on ink"></div>
+    <div data-ref="18" class="card" style="display:grid;place-items:center;height:200px;background:#F6F1E7"><img src="assets/logo/walter-legal-logo.png" width="270" alt="Full logo on parchment"></div>
+  </div>
+  <div class="cols c4" style="margin-top:20px;gap:20px">
+    <div data-ref="19" class="card" style="display:grid;place-items:center;height:130px;padding:0"><img src="assets/logo/walter-legal-monogram.svg" width="86" alt="Redrawn SVG mark"></div>
+    <div data-ref="20" class="card" style="display:grid;place-items:center;height:130px;grid-auto-flow:column;gap:14px;padding:0"><img src="assets/logo/icon-192.png" width="72" height="72" alt="App icon"><img src="assets/logo/apple-touch-icon.png" width="72" height="72" alt="Apple touch icon"></div>
+    <div data-ref="21" class="card" style="display:grid;place-items:center;height:130px;padding:0"><img src="assets/logo/icon-maskable-512.png" width="86" height="86" style="border-radius:50%" alt="Maskable icon in a circle"></div>
+    <div data-ref="22" class="card" style="display:grid;place-items:center;height:130px;grid-auto-flow:column;gap:14px;padding:0"><img src="assets/logo/icon-192.png" width="32" height="32" alt="Favicon at 32px"><img src="assets/logo/icon-192.png" width="16" height="16" alt="Favicon at 16px"></div>
+  </div>
+  <p style="margin-top:14px;font-size:14px;max-width:none">Supplied as PNG only. The monogram was <b>redrawn as SVG</b> and differs from the supplied PNG by a mean of 0.23%. Icon set: favicon.ico, apple-touch, 192/512 and maskable on #12263F; the W stays readable at 16 px. Guide rules: clear space = the height of the W, minimum 120 px on screen, never stretch, recolour or add shadows. The full lockup was not redrawn: vector files requested.</p>
+  <div class="foot"><span>Logo pack: /logo-pack</span><span>WP Easy · 05</span></div>
+</section>
+
+<!-- 6 IMAGERY -->
+<section class="page">
+  <span class="kicker">05 · Imagery &amp; art direction</span>
+  <div class="cols" style="grid-template-columns:1.5fr 1fr;gap:28px;margin-top:14px">
+    <div style="display:grid;grid-template-columns:1.2fr 1fr;grid-template-rows:1fr 1fr;gap:12px;height:520px">
+      <div data-ref="23" class="grade" style="grid-row:span 2"><span class="tag ph">Placeholder</span><img src="assets/photos/friendly-conversation.jpg" alt="Two people talking at a table (stock placeholder)" style="height:100%"></div>
+      <div data-ref="24" class="grade"><span class="tag ph">Placeholder</span><img src="assets/photos/office-interior.jpg" alt="Empty office (stock placeholder)" style="height:100%"></div>
+      <div data-ref="25" class="grade"><span class="tag ph">Placeholder</span><img src="assets/photos/signed-letter.jpg" alt="Signed letter (stock placeholder)" style="height:100%"></div>
+    </div>
+    <div style="display:grid;gap:12px;align-content:start">
+      <h2 style="font-size:40px;margin:0 0 6px">Real, warm, <em>unposed</em>.</h2>
+      <ul class="plain" style="font-size:14.5px">
+        <li><b>Light:</b> natural, warm; muted colours that sit with navy.</li>
+        <li><b>Subjects:</b> the team talking with each other and clients (staff only), real Parramatta streets and homes.</li>
+        <li><b>Framing:</b> people look at each other, not the camera, unless it is a portrait.</li>
+        <li><b>Avoid:</b> handshakes, gavels, staged suits, saturated colour, green key fobs.</li>
+        <li><b>Status:</b> all ten supplied photos are 600 x 400 stock: placeholders. The navy-and-brass grade shown is a stand-in; real photos get a light touch.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="foot"><span>Shot list in the brief, section 11</span><span>WP Easy · 06</span></div>
+</section>
+
+<!-- 8 COMPONENTS -->
+<section class="page cardsl cv-corporate">
+  <span class="kicker">09 · Cards</span>
+  <h2 style="font-size:38px;margin:8px 0 12px">Eight cards, <em>one family</em>.</h2>
+  <div class="grid4">
+    <div><div data-ref="26" class="cd s-navy"><div class="cd__media"><div class="grade"><img src="assets/photos/friendly-conversation.jpg" alt="Two people talking at a table (stock placeholder)"></div></div>
+  <div class="cd__body"><span class="cd__tag">Wills and estates</span><div class="cd__title">A will is <em>not morbid</em></div><p class="cd__sub">It is quick, and the price is fixed. About ten days from your first call.</p><span class="cd__btn">Read more</span></div></div><div class="cd__cap">Media card</div></div>
+    <div><div data-ref="27" class="cd s-navy" style="--im:url(assets/photos/office-interior.jpg)"><div class="cd__body"><span class="cd__tag">Property</span><div class="cd__title">Contract review within 24 hours</div><p class="cd__sub">Then every step to the keys, with the fixed fee up front.</p><span class="cd__link">See conveyancing <svg class="cd-ico" style="width:14px;height:14px" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div></div><div class="cd__cap">Text card</div></div>
+    <div><div data-ref="28" class="cd s-navy" style="--im:url(assets/photos/new-house-keys.jpg)"><div class="cd__body"><span class="cd__tag">Family law</span><div class="cd__title">Consent orders</div><p class="cd__sub">Agree without going to court.</p><div class="cd__price"><small>from</small>$1,950</div><span class="cd__btn o">See what is included</span></div></div><div class="cd__cap">Price card</div></div>
+    <div><div data-ref="29" class="cd s-lift" style="--im:url(assets/photos/signed-letter.jpg)"><div class="cd__body"><div class="cd__title">Book your free call</div><div class="cd__field">Your name</div><div class="cd__field">Phone</div><span class="cd__btn">Book a free 15 minute call</span></div></div><div class="cd__cap">Form card · raised</div></div>
+  </div>
+  <div class="grid4" style="margin-top:14px">
+    <div><div data-ref="30" class="cd s-navy" style="--im:url(assets/photos/family-planning-ahead.jpg)"><div class="cd__body"><svg class="cd-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h6"/></svg><div class="cd__title">Plain-English documents</div><p class="cd__sub">No Latin, no jargon. A short summary with every document.</p></div></div><div class="cd__cap">Feature card</div></div>
+    <div><div data-ref="31" class="cd s-navy kpi-card" style="--im:url(assets/photos/friendly-conversation.jpg)"><div class="cd__body"><div class="cd__big">4.9</div><p class="cd__sub">Google rating from 18 reviews</p><span class="cd__tag" style="background:#ffe9a8;color:#1a1a1a">Confirm</span></div></div><div class="cd__cap">Stat card</div></div>
+    <div><div data-ref="32" class="cd s-navy" style="--im:url(assets/photos/team-meeting.jpg)"><div class="cd__body"><div class="cd__q">"[Client story to supply]"</div><p class="cd__sub">First name, suburb · permission to quote needed</p></div></div><div class="cd__cap">Testimonial card</div></div>
+    <div><div data-ref="33" class="cd s-navy" style="--im:url(assets/photos/advice-session.jpg)"><div class="cd__body" style="grid-template-columns:auto 1fr;gap:4px 14px;align-items:center"><div class="cd__face" style="grid-row:span 3">Portrait to supply</div><div class="cd__title">Maeve Durgan</div><p class="cd__sub">Founder</p><span class="cd__link">Read her story</span></div></div><div class="cd__cap">Person card</div></div>
+  </div>
+  <div class="foot"><span>Card types · text is from the brief; stock photo is a placeholder</span><span>WP Easy · 10</span></div>
+</section>
+
+<section class="page cardsl cv-corporate">
+  <span class="kicker">10 · Card surfaces</span>
+  <h2 style="font-size:38px;margin:8px 0 12px">Same card, <em>different ground</em>.</h2>
+  <div class="grid6">
+    <div><div data-ref="34" class="cd s-ink" style="--im:url(assets/photos/signed-letter.jpg)"><div class="cd__body" style="min-height:158px"><span class="cd__tag">Wills</span><div class="cd__title">Single will</div><p class="cd__sub">Plain-English summary, original kept safe.</p><div class="cd__price"><small>from</small>$450</div></div></div><div class="cd__cap">Ink · flat</div></div><div><div data-ref="35" class="cd s-navy" style="--im:url(assets/photos/signed-letter.jpg)"><div class="cd__body" style="min-height:158px"><span class="cd__tag">Wills</span><div class="cd__title">Single will</div><p class="cd__sub">Plain-English summary, original kept safe.</p><div class="cd__price"><small>from</small>$450</div></div></div><div class="cd__cap">Navy · default</div></div><div><div data-ref="36" class="cd s-lift" style="--im:url(assets/photos/signed-letter.jpg)"><div class="cd__body" style="min-height:158px"><span class="cd__tag">Wills</span><div class="cd__title">Single will</div><p class="cd__sub">Plain-English summary, original kept safe.</p><div class="cd__price"><small>from</small>$450</div></div></div><div class="cd__cap">Navy Lift · raised</div></div><div><div data-ref="37" class="cd s-parch" style="--im:url(assets/photos/signed-letter.jpg)"><div class="cd__body" style="min-height:158px"><span class="cd__tag">Wills</span><div class="cd__title">Single will</div><p class="cd__sub">Plain-English summary, original kept safe.</p><div class="cd__price"><small>from</small>$450</div></div></div><div class="cd__cap">Parchment · inverse</div></div><div><div data-ref="38" class="cd s-brass" style="--im:url(assets/photos/signed-letter.jpg)"><div class="cd__body" style="min-height:158px"><span class="cd__tag">Wills</span><div class="cd__title">Single will</div><p class="cd__sub">Plain-English summary, original kept safe.</p><div class="cd__price"><small>from</small>$450</div></div></div><div class="cd__cap">Brass outline</div></div><div><div data-ref="39" class="cd s-photo" style="--im:url(assets/photos/signed-letter.jpg)"><div class="cd__bg" style="background-image:url(assets/photos/office-interior.jpg)"></div><div class="cd__body" style="min-height:158px"><span class="cd__tag">Wills</span><div class="cd__title">Single will</div><p class="cd__sub">Plain-English summary, original kept safe.</p><div class="cd__price"><small>from</small>$450</div></div></div><div class="cd__cap">Photo · graded</div></div>
+  </div>
+  <div class="grid6" style="margin-top:14px">
+    <div><div data-ref="40" class="cd s-grad" style="--im:url(assets/photos/signed-letter.jpg)"><div class="cd__body" style="min-height:158px"><span class="cd__tag">Wills</span><div class="cd__title">Single will</div><p class="cd__sub">Plain-English summary, original kept safe.</p><div class="cd__price"><small>from</small>$450</div></div></div><div class="cd__cap">Gradient</div></div><div><div data-ref="41" class="cd s-lin" style="--im:url(assets/photos/signed-letter.jpg)"><div class="cd__body" style="min-height:158px"><span class="cd__tag">Wills</span><div class="cd__title">Single will</div><p class="cd__sub">Plain-English summary, original kept safe.</p><div class="cd__price"><small>from</small>$450</div></div></div><div class="cd__cap">Linen texture</div></div><div><div data-ref="42" class="cd s-dots" style="--im:url(assets/photos/signed-letter.jpg)"><div class="cd__body" style="min-height:158px"><span class="cd__tag">Wills</span><div class="cd__title">Single will</div><p class="cd__sub">Plain-English summary, original kept safe.</p><div class="cd__price"><small>from</small>$450</div></div></div><div class="cd__cap">Dot texture</div></div>
+    <div class="span3"><div data-ref="43" class="cd s-navy hcard" style="min-height:190px"><div class="cd__media"><div class="grade"><img src="assets/photos/signed-letter.jpg" alt="Signed letter (stock placeholder)"></div></div><div class="cd__body" style="align-content:center"><span class="cd__tag">Guide · to supply</span><div class="cd__title">Before you sign a contract</div><p class="cd__sub">Daniel's checklist, as a short download.</p><span class="cd__btn">Download the checklist</span></div></div><div class="cd__cap">Horizontal media card</div></div>
+  </div>
+  <div class="foot"><span>Surfaces: Ink, Navy, Navy Lift, Parchment, brass outline, graded photo, gradient, linen, dots</span><span>WP Easy · 11</span></div>
+</section>
+
+<section class="page">
+  <span class="kicker">11 · Signature moves</span>
+  <h2 style="margin-bottom:22px">The fee ledger and the <em>line</em>.</h2>
+  <div class="cols c2" style="gap:48px">
+    <div>
+      <div class="mono" style="font-size:11.5px;letter-spacing:.18em;color:var(--muted);margin-bottom:6px">THE FEE LEDGER · FIXED FEES AS SUPPLIED</div>
+      <div data-ref="44" class="ledger">
+        <div class="row"><span class="n">Single will</span><span class="d"></span><span class="p"><small>from</small>$450</span></div>
+        <div class="row"><span class="n">Wills, a couple</span><span class="d"></span><span class="p"><small>from</small>$750</span></div>
+        <div class="row"><span class="n">Residential conveyancing <em style="font-size:13px">+ disbursements</em></span><span class="d"></span><span class="p"><small>from</small>$990</span></div>
+        <div class="row"><span class="n">Contract review only</span><span class="d"></span><span class="p">$220</span></div>
+        <div class="row"><span class="n">Property settlement advice (60 min)</span><span class="d"></span><span class="p">$495</span></div>
+        <div class="row"><span class="n">Consent orders</span><span class="d"></span><span class="p"><small>from</small>$1,950</span></div>
+      </div>
+      <p style="font-size:13px;margin-top:10px">Included and extra shown in each row's expand. Never compared with other firms.</p>
+    </div>
+    <div style="display:grid;gap:26px;align-content:start">
+      <div><div class="mono" style="font-size:11.5px;letter-spacing:.18em;color:var(--muted);margin-bottom:10px">BUTTONS · 6 PX CORNERS</div>
+        <span data-ref="45" class="btn btn--p">Book a free 15 minute call</span> &nbsp;<span data-ref="46" class="btn btn--s">See our fees</span></div>
+      <div><div class="mono" style="font-size:11.5px;letter-spacing:.18em;color:var(--muted);margin-bottom:10px">THE SIGNATURE LINE · DRAWS IN UNDER HEADINGS</div>
+        <div style="font-family:var(--head);font-weight:700;font-size:34px;margin-bottom:10px">What happens next</div><div data-ref="47" class="rule" style="width:240px"></div></div>
+      <div><div class="mono" style="font-size:11.5px;letter-spacing:.18em;color:var(--muted);margin-bottom:10px">PROCESS · A BRASS HAIRLINE, MONO NUMBERS</div>
+        <div style="display:grid;grid-template-columns:repeat(4,auto);gap:0 18px;font-size:13px;color:var(--parch);position:relative">
+          <div style="grid-column:1/-1;height:2px;background:var(--gold);margin:6px 0 10px"></div>
+          <span>01 Call</span><span>02 Plan</span><span>03 Fixed fee</span><span>04 Sign</span></div></div>
+      <div><div class="mono" style="font-size:11.5px;letter-spacing:.18em;color:var(--muted);margin-bottom:10px">LINKS</div>
+        <span style="color:var(--gold-text);text-decoration:underline;text-underline-offset:4px;font-size:16px">Download the Before you sign a contract checklist</span></div>
+    </div>
+  </div>
+  <div class="foot"><span>Pattern only: no new facts</span><span>WP Easy · 12</span></div>
+</section>
+
+<!-- 9 CONTRAST -->
+<section class="page">
+  <span class="kicker">12 · Contrast, motion &amp; shape</span>
+  <div class="cols c2" style="gap:48px;margin-top:14px">
+    <div>
+      <h3>Contrast (WCAG ratios, measured)</h3>
+      <div class="cp" style="margin-top:12px">
+        <span class="dot" style="background:#0B1726;color:#F6F1E7">Aa</span><span>Parchment on Ink</span><span class="pass">16.02:1 AAA</span>
+        <span class="dot" style="background:#1A3452;color:#A9B8C9">Aa</span><span>Text Muted on Navy Lift</span><span class="pass">6.27:1 AA</span>
+        <span class="dot" style="background:#0B1726;color:#B8924A">Aa</span><span>Brass Gold on Ink</span><span class="pass">6.22:1 AA</span>
+        <span class="dot" style="background:#12263F;color:#B8924A">Aa</span><span>Brass Gold on Chambers Navy</span><span class="pass">5.27:1 AA</span>
+        <span class="dot" style="background:#1A3452;color:#B8924A">Aa</span><span>Brass Gold on Navy Lift</span><span class="warn">4.37:1 large only</span>
+        <span class="dot" style="background:#1A3452;color:#C59E57">Aa</span><span>Brass Light on Navy Lift <span class="tag">Confirm</span></span><span class="pass">5.07:1 AA</span>
+        <span class="dot" style="background:#B8924A;color:#0B1726">Aa</span><span>Ink on Brass Gold (button)</span><span class="pass">6.22:1 AA</span>
+        <span class="dot" style="background:#0B1726;color:#5B7B6F">Aa</span><span>Eucalypt on Ink</span><span class="warn">3.87:1 large only</span>
+        <span class="dot" style="background:#0B1726;color:#89AA9D">Aa</span><span>Eucalypt Light on Ink <span class="tag">Confirm</span></span><span class="pass">7.13:1 AAA</span>
+        <span class="dot" style="background:#0B1726;color:#9B2C2C">Aa</span><span>Signal Red on Ink</span><span class="fail">2.40:1 fails</span>
+        <span class="dot" style="background:#0B1726;color:#F88179">Aa</span><span>Error Light on Ink <span class="tag">Confirm</span></span><span class="pass">7.22:1 AAA</span>
+      </div>
+    </div>
+    <div style="display:grid;gap:22px;align-content:start">
+      <div><h3>Motion</h3><p style="font-size:15.5px">Quiet and slow, 400 to 600 ms: the signature line draws under headings, cards lift a few pixels, a brass glow drifts. Movement only under <span class="mono">prefers-reduced-motion: no-preference</span>; otherwise everything is simply there.</p></div>
+      <div><h3>Shape &amp; icons</h3><p style="font-size:15.5px">6 px corners as in the guide, hairline borders, thin 1.5 px line icons that echo the W's stroke. No shadows on the logo.</p></div>
+      <div><h3>Voice samples</h3><p style="font-size:15.5px">"Send us the contract. We will tell you what it means, in plain English, within 24 hours." · "Here is the price, before you ring."</p></div>
+    </div>
+  </div>
+  <div class="foot"><span>Ratios calculated from the final hex values</span><span>WP Easy · 13</span></div>
+</section>
+
+<!-- 10 DECISIONS NEEDED -->
+<section class="page">
+  <span class="kicker">13 · Badges &amp; trust signals</span>
+  <h2 style="font-size:44px;margin:12px 0 22px">Small badges, <em>quietly</em> placed.</h2>
+  <div class="cols c3" style="gap:20px">
+    <div data-ref="48" class="card"><div class="mono lab">Credentials</div>
+      <div class="stackb"><span class="badge "><svg><use href="#i-badge"/></svg>Accredited specialist<small>Confirm</small></span><span class="badge "><svg><use href="#i-shield"/></svg>Law Society of NSW<small>Confirm</small></span><span class="badge "><svg><use href="#i-people"/></svg>Women Lawyers Assoc. NSW<small>Confirm</small></span></div>
+      <p style="font-size:13px;margin-top:14px">Only once each is verified and current. Wording to be agreed with the firm.</p></div>
+    <div data-ref="49" class="card"><div class="mono lab">Promises</div>
+      <div class="stackb"><span class="badge "><svg><use href="#i-tag"/></svg>Fixed fees up front</span><span class="badge "><svg><use href="#i-clock"/></svg>Same-day callbacks</span><span class="badge "><svg><use href="#i-doc"/></svg>Plain-English documents</span><span class="badge "><svg><use href="#i-user"/></svg>One lawyer, start to finish</span><span class="badge "><svg><use href="#i-cal"/></svg>Evening &amp; Saturday</span></div></div>
+    <div data-ref="50" class="card"><div class="mono lab">Proof</div>
+      <div class="stackb"><span class="badge "><svg><use href="#i-star"/></svg>4.9 · 18 Google reviews<small>Confirm</small></span><span class="badge "><svg><use href="#i-people"/></svg>1,200+ families helped<small>Confirm</small></span><span class="badge "><svg><use href="#i-phone"/></svg>Free 15 minute call</span><span class="badge "><svg><use href="#i-shield"/></svg>Confidential, always</span></div>
+      <p style="font-size:13px;margin-top:14px">Numbers are dated and verifiable, or they do not appear.</p></div>
+  </div>
+  <div class="trustbar">
+    <div><svg><use href="#i-tag"/></svg><b>Fixed fees</b><span>Shown up front</span></div>
+    <div><svg><use href="#i-user"/></svg><b>One lawyer</b><span>First call to the end</span></div>
+    <div><svg><use href="#i-doc"/></svg><b>Plain English</b><span>No Latin, no jargon</span></div>
+    <div><svg><use href="#i-cal"/></svg><b>Open late</b><span>Tue &amp; Thu to 7pm, Saturdays</span></div>
+  </div>
+  <div class="cols c2" style="gap:24px;margin-top:20px;font-size:13.5px">
+    <p style="max-width:none"><b>Anatomy:</b> 6 px corners, 1 px hairline, 16 px line icon in Brass Light, Inter 600 12 px in Parchment. Status tags in mono: <span class="tag">Confirm</span> until verified.</p>
+    <p style="max-width:none"><b>Rules:</b> four to a row at most. Never over photography. Always a fact, never a boast. The trust bar sits under the hero and again above the footer.</p>
+  </div>
+  <div class="foot"><span>Claims marked Confirm come from the brief and need checking</span><span>WP Easy · 14</span></div>
+</section>
+
+<section class="page">
+  <span class="kicker">14 · Decisions needed</span>
+  <h2>Decisions to <em>settle</em>.</h2>
+  <div class="cols c2" style="gap:36px">
+    <div data-ref="51" class="card"><h3 style="color:var(--gold-text)">Please confirm</h3><ul class="plain" style="font-size:14.5px"><li><b>Dark only?</b> Your guide says light and uncluttered.</li><li><b>Office or online only?</b> The form says both.</li><li><b>Which email</b> is live: .example or .com.au? And the real domain.</li><li><b>$600 "with a will":</b> what is in the package?</li><li><b>New dark colours</b> and lighter text partners.</li><li><b>Fonts:</b> downloaded and self-hosted. Nothing to decide.</li></ul></div>
+    <div data-ref="52" class="card"><h3 style="color:var(--euc-text)">Still to supply</h3><ul class="plain" style="font-size:14.5px"><li>Six client stories and permission to quote them</li><li>Portraits and bios for the four team members</li><li>The checklist PDF, privacy policy and client agreement</li><li>Booking tool, parking and transport notes</li><li>Real photography (all ten photos are placeholders)</li><li>Vector logo files; tagline if wanted</li></ul></div>
+  </div>
+  <div class="foot"><span>Full list: open-questions.md</span><span>WP Easy · 15</span></div>
+</section>
+
+<script src="board-tools.js"></script>
+</body>
+</html>

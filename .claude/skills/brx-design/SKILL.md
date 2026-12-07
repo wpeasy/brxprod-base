@@ -28,6 +28,11 @@ will repaint existing pages, and get a clear yes.
 
 ## 3. Propose — before writing anything
 
+**An approved mood board** (`mood/moodboard.html`, recorded under *Design
+material*) is the proposal: take colours, fonts, type scale, spacing and shapes
+from it and the brief, map them to the site's tokens, and show that mapping for
+approval. Don't offer other directions.
+
 From the design material (**high** fidelity: take values from it;
 **inspiration**: take the feel) or the Site context. With nothing to work from,
 offer two or three directions and let the user pick.

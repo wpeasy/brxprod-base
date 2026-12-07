@@ -75,5 +75,6 @@ the client*.
 ## 5. Approve
 
 Summarise the brief in a few lines, list the gaps, and ask the user to approve
-or correct it. On approval tick **Brief** in *Progress*. Next: `brx-design`
-(or `brx-setup` first if there is no site yet).
+or correct it. On approval tick **Brief** in *Progress*. Next: offer a mood
+board (`brx-mood`, optional), else `brx-design` (or `brx-setup` first if there
+is no site yet).

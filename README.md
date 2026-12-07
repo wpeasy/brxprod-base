@@ -39,7 +39,8 @@ site's own framework tokens — Bricks Wireframes or Core Framework.
 
    Run `git init` in it if the site gets its own repository.
 2. In the new project, delete the per-site lines from `.gitignore`
-   (`DESIGN_SYSTEM.md`, `PROJECT_BRIEF.md`) so the site's files get committed.
+   (`DESIGN_SYSTEM.md`, `PROJECT_BRIEF.md`, `mood/`) so the site's files get
+   committed.
 3. **Start a new agent session inside the new folder** (it must be the
    session's working directory), then run `/brx-start`. Agents load
    `CLAUDE.md` / `AGENTS.md`, the project skills and `.claude/settings*.json`
@@ -71,6 +72,15 @@ The agent never turns on a disabled ability itself — it tells you which switch
 to use. It does activate the code snippets the build needs, checking the site
 after each, and tells you which.
 
+## Mood board (optional)
+
+After the brief, **`/brx-mood`** makes a local HTML mood board from your brief
+and inspiration, starting from one of five example styles or a fresh template.
+Every component has a number, and an **Inspect** button copies the ID of
+anything you click, so you can say "make #14 rounder". Once approved, its
+colours, type, scales and shapes go into the brief and `/brx-design` applies
+them to the site. Needs Node and `python3`; Chrome only for a PDF.
+
 ## Project layout
 
 ```
@@ -93,6 +103,7 @@ standards/
     brx-start/            Picks the next phase
     brx-setup/            Connect, skills, readiness check
     brx-brief/            Questionnaire and brief
+    brx-mood/             Optional mood board, examples and review tools
     brx-design/           Design system
     brx-plan/             Build plan and Site context
     design-system/        Generates DESIGN_SYSTEM.md
@@ -101,6 +112,7 @@ standards/
 Per site — created by the phases, not in this base:
   DESIGN_SYSTEM.md        Framework, tokens, concept map, classes
   PROJECT_BRIEF.md        Business, audience, voice, pages, content
+  mood/                   The mood board, if you made one
   .claude/novamira/              Site profile store (never committed)
   .claude/settings.local.json    Site pin for Claude Code (never committed)
   .codex/config.toml             Site pin for Codex (never committed)
