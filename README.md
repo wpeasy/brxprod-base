@@ -10,6 +10,9 @@ agent everything it needs to build pages, posts, templates and content the way
 we do: Bricks' own skills and abilities first, BRXProd's rules on top, and the
 site's own framework tokens — Bricks Wireframes or Core Framework.
 
+**[See the project flow diagram](https://wpeasy.github.io/brxprod-base/process/flow.html)** —
+every step, decision and outcome (source: `process/flow.html`).
+
 ## Requirements
 
 **On the site**
