@@ -3,7 +3,8 @@
 ## Claude Code specifics
 
 - Invoke skills as `/brxp-start`, `/brxp-setup`, `/brxp-brief`, `/brxp-mood`,
-  `/brxp-design`, `/brxp-plan`, `/brxp-mockup`, `/brxp-design-system`.
+  `/brxp-design`, `/brxp-plan`, `/brxp-mockup`, `/brxp-paper`,
+  `/brxp-design-system`.
 - Bricks' skills come from the `bricks@bricks-skills` plugin, installed by
   `brxp-setup` from the `~/.bricks/skills/bricks-skills` release checkout, and
   appear as `bricks:<skill>`.

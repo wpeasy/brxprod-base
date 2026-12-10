@@ -92,6 +92,18 @@ match. Review them with the same **Inspect** button. On approval they are built
 in Bricks as elements, with each block's CSS file becoming that global class's
 CSS. Needs the site's pages to be publicly viewable from your machine.
 
+## Paper.design instead of HTML (optional)
+
+After the brief you choose how the mood board and mock-ups are made: local
+HTML, or **[Paper.design](https://paper.design)** (`/brxp-paper`). With Paper,
+the agent sets up a Paper file, copies your site's design tokens into it under
+the site's own names (fluid sizes as a mobile and a desktop value), and designs
+with those tokens. Edit in Paper, then say **"pull from Paper"**: the agent
+lists what you changed and applies nothing until you confirm. Connect Paper's
+MCP to the project (`claude mcp add --transport http paper
+https://mcp.paper.design -s local`, then sign in with `/mcp`). The free plan's
+100 calls a week only covers a trial; use Paper Pro for real projects.
+
 ## Project layout
 
 ```
@@ -116,6 +128,7 @@ standards/
     brxp-brief/           Questionnaire and brief
     brxp-mood/            Optional mood board, examples and review tools
     brxp-mockup/          Optional local page mock-ups
+    brxp-paper/           Optional: mood board and mock-ups in Paper.design
     brxp-design/          Design system
     brxp-plan/            Build plan and Site context
     brxp-design-system/   Generates DESIGN_SYSTEM.md
@@ -126,6 +139,7 @@ Per site — created by the phases, not in this base:
   PROJECT_BRIEF.md        Business, audience, voice, pages, content
   mood/                   The mood board, if you made one
   mockup/                 Page mock-ups, if you made any
+  paper/                  Snapshots for comparing Paper edits, if you use Paper
   .claude/novamira/              Site profile store (never committed)
   .claude/settings.local.json    Site pin for Claude Code (never committed)
   .codex/config.toml             Site pin for Codex (never committed)

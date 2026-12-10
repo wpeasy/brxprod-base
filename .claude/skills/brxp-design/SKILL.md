@@ -28,8 +28,8 @@ will repaint existing pages, and get a clear yes.
 
 ## 3. Propose — before writing anything
 
-**An approved mood board** (`mood/moodboard.html`, recorded under *Design
-material*) is the proposal: take colours, fonts, type scale, spacing and shapes
+**An approved mood board** (`mood/moodboard.html` or the Paper file's
+*Mood board* page, recorded under *Design material*) is the proposal: take colours, fonts, type scale, spacing and shapes
 from it and the brief, map them to the site's tokens, and show that mapping for
 approval. Don't offer other directions.
 

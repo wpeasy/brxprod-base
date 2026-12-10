@@ -10,6 +10,11 @@ Optional: try pages locally, then build them. Needs the design applied
 `mockup/` until the user approves** — then the build follows AGENTS.md like any
 other. Paths below: `S` = `.claude/skills/brxp-mockup`.
 
+**In Paper** (*Mock-ups in: Paper*): run step 1 here (its CSS gives Paper the
+site's tokens), then follow `brxp-paper` for the pages — desktop and mobile
+artboards, layer names as the element table below, pull to review — and
+step 4 here to build.
+
 ## 1. Pull the site's CSS
 
 ```bash

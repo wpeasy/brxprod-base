@@ -12,6 +12,12 @@ site connection is needed. **Writes only inside `mood/` and
 
 Paths below: `S` = `.claude/skills/brxp-mood`.
 
+**In Paper** (*Mock-ups in: Paper*): same steps and approval, on the Paper
+file's *Mood board* page instead of `mood/` — follow `brxp-paper` for the
+file, tokens, layer names and pulling feedback. The examples and template are
+style references only; the user's feedback is their edits and comments in
+Paper. On approval, the values come from the file's tokens (`get_tokens`).
+
 ## 1. Gather
 
 Read `PROJECT_BRIEF.md`, everything in `inspiration/` (look at the images) and

@@ -455,7 +455,9 @@ enqueue assets. Stored as a snippet and activated per the rule above.
   3. `brxp-design` — keep, adjust or replace the design system;
   4. `brxp-plan` — build plan, motion, special instructions, Site context;
   - optional `brxp-mockup` — local HTML pages on the site's real CSS, approved
-    before building (`mockup/`).
+    before building (`mockup/`);
+  - `brxp-paper` — the mood board and mock-ups in Paper.design instead of
+    HTML (chosen after the brief); "pull from Paper" lists the user's edits.
 - `brxp-design-system` — (re)generate `DESIGN_SYSTEM.md`.
 - **Bricks skills first** (`bricks-start-here` and the task's Bricks skill) for
   all Bricks work — from the `~/.bricks/skills/bricks-skills` release checkout,

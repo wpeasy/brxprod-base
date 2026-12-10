@@ -41,34 +41,34 @@ a{color:inherit}
 .overview a.o{border:1.5px dashed var(--opt)}
 .overview i{color:var(--soft);font-style:normal}
 
-.phase{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px;scroll-margin-top:12px}
+.phase{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px 14px;scroll-margin-top:12px}
 .phase.optional{border:2px dashed var(--opt)}
-.phase>header{display:flex;flex-wrap:wrap;gap:10px;align-items:baseline;margin-bottom:16px}
+.phase>header{display:flex;flex-wrap:wrap;gap:10px;align-items:baseline;margin-bottom:10px}
 .tag{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--step)}
 .optional .tag{color:var(--opt)}
 .writes{margin-left:auto;font-size:12.5px;color:var(--soft)}
 
 .flow{display:flex;flex-direction:column;align-items:center}
-.box{width:100%;max-width:560px;background:var(--step-bg);border:1.5px solid var(--step);border-radius:10px;padding:10px 14px;text-align:center}
-.box small{display:block;color:var(--soft);font-size:13px;margin-top:2px}
-.ask{background:var(--ask-bg);border-color:var(--ask-line);border-radius:999px;padding:10px 28px;font-weight:600}
+.box{width:100%;max-width:460px;background:var(--step-bg);border:1px solid var(--step);border-radius:6px;padding:4px 10px;text-align:center;font-size:14px;line-height:1.35}
+.box small{display:block;color:var(--soft);font-size:12.5px}
+.ask{width:fit-content;max-width:100%;background:var(--ask-bg);border-color:var(--ask-line);border-radius:999px;padding:3px 14px;font-weight:600}
 .ask::before{content:"◆ ";color:var(--ask)}
 .ask small{font-weight:400}
 .stop{background:var(--stop-bg);border-color:var(--stop)}
 .done{background:var(--done-bg);border-color:var(--done)}
 .opt{background:var(--opt-bg);border:1.5px dashed var(--opt)}
-.arrow{width:2px;height:22px;background:var(--line);position:relative;flex:none;margin-bottom:6px}
+.arrow{width:2px;height:10px;background:var(--line);position:relative;flex:none;margin-bottom:6px}
 .arrow::after{content:"";position:absolute;left:-4px;bottom:-6px;border:5px solid transparent;border-top:6px solid var(--line);border-bottom:0}
 
-.branches{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;width:100%;margin-top:10px}
-.branch{display:flex;flex-direction:column;align-items:center;border-top:3px solid var(--ask-line);padding-top:8px}
-.branch>b{font-size:13px;color:var(--ask);margin-bottom:8px;text-align:center}
-.branch .box{font-size:14px}
-.loop{font-size:13px;color:var(--soft);margin-top:6px;text-align:center}
+.branches{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;width:100%;margin-top:6px}
+.branch{display:flex;flex-direction:column;align-items:center;border-top:2px solid var(--ask-line);padding-top:4px}
+.branch>b{font-size:12.5px;color:var(--ask);margin-bottom:4px;text-align:center}
+.branch .box{font-size:13.5px}
+.loop{font-size:12.5px;color:var(--soft);margin-top:3px;text-align:center}
 .loop::before{content:"↻ "}
 .note::before{content:"⚠ "}
-.between{display:flex;justify-content:center;padding:6px 0 0}
-.between .arrow{height:30px}
+.between{display:flex;justify-content:center;padding:2px 0 0}
+.between .arrow{height:14px}
 
 table{width:100%;border-collapse:collapse;font-size:14px}
 th,td{text-align:left;vertical-align:top;padding:8px 10px;border-bottom:1px solid var(--line)}
@@ -170,22 +170,27 @@ ul{margin:0;padding-left:20px}
     <div class="box">Pre-fill from documents and Site context, then ask only about the gaps</div><div class="arrow"></div>
     <div class="box ask">Do you approve the brief?</div>
     <div class="loop">No: correct it and ask again</div><div class="arrow"></div>
-    <div class="box done">Brief ticked</div>
+    <div class="box done">Brief ticked</div><div class="arrow"></div>
+    <div class="box ask">How are the mood board and mock-ups made?<small>Asked once; can be switched later</small></div>
+    <div class="branches">
+      <div class="branch"><b>Static HTML (default)</b><div class="box">Local pages in <code>mood/</code> and <code>mockup/</code>; feedback with numbers and Inspect</div></div>
+      <div class="branch"><b>Paper.design</b><div class="box">A Paper file using the site's tokens; you edit there, then say "pull from Paper"<small>Needs a Paper account (Pro for real projects)</small></div></div>
+    </div>
   </div>
 </section>
 <div class="between"><div class="arrow"></div></div>
 
 <!-- MOOD -->
 <section class="phase optional" id="mood">
-  <header><span class="tag">Optional</span><h2>Mood board <code>/brxp-mood</code></h2><span class="writes">Writes: mood/, PROJECT_BRIEF.md · Site: never</span></header>
+  <header><span class="tag">Optional</span><h2>Mood board <code>/brxp-mood</code></h2><span class="writes">Writes: mood/ or the Paper file, PROJECT_BRIEF.md · Site: never</span></header>
   <div class="flow">
     <div class="box ask">Do you want a mood board?<small>Offered once; you can run <code>/brxp-mood</code> any time</small></div>
     <div class="branches">
       <div class="branch"><b>No</b><div class="box">Marked skipped → go to <a href="#design">3 Design</a></div></div>
       <div class="branch"><b>Yes</b>
         <div class="box ask">Starting point?<small>Original · Corporate · Creative · Backgrounds · Textures · Fresh</small></div><div class="arrow"></div>
-        <div class="box opt">Build the board locally for this client<small>If the site's design is being kept, the board shows that design</small></div><div class="arrow"></div>
-        <div class="box opt">Review in the browser; give feedback by number (#14) or with Inspect</div>
+        <div class="box opt">Build the board for this client (HTML or Paper)<small>If the site's design is being kept, the board shows that design</small></div><div class="arrow"></div>
+        <div class="box opt">Review and give feedback<small>HTML: by number (#14) or Inspect · Paper: edit or comment, then pull</small></div>
         <div class="loop">Revise until approved (PDF only if asked)</div><div class="arrow"></div>
         <div class="box done">Colours, type, scales and shapes recorded in the brief as High fidelity</div>
       </div>
@@ -246,15 +251,15 @@ ul{margin:0;padding-left:20px}
 
 <!-- MOCKUP -->
 <section class="phase optional" id="mockup">
-  <header><span class="tag">Optional</span><h2>Page mock-ups <code>/brxp-mockup</code></h2><span class="writes">Writes: mockup/ only, until you approve</span></header>
+  <header><span class="tag">Optional</span><h2>Page mock-ups <code>/brxp-mockup</code></h2><span class="writes">Writes: mockup/ or the Paper file only, until you approve</span></header>
   <div class="flow">
     <div class="box ask">Mock up first, or build straight into Bricks?<small>Asked once</small></div>
     <div class="branches">
       <div class="branch"><b>Straight into Bricks</b><div class="box">Marked skipped → go to <a href="#build">Build</a></div></div>
       <div class="branch"><b>Mock up first</b>
-        <div class="box opt">Copy the site's public CSS, fonts, header and footer<small>Behind a login or maintenance screen this can't work</small></div><div class="arrow"></div>
-        <div class="box opt">Build the chosen pages as local HTML; run the rules check</div><div class="arrow"></div>
-        <div class="box opt">Review in the browser; give feedback with Inspect</div>
+        <div class="box opt">Copy the site's public CSS, fonts, header and footer<small>Paper: its tokens are copied into the Paper file, with mobile and desktop values</small></div><div class="arrow"></div>
+        <div class="box opt">Build the chosen pages<small>HTML: local pages and the rules check · Paper: desktop and mobile artboards</small></div><div class="arrow"></div>
+        <div class="box opt">Review and give feedback<small>HTML: Inspect · Paper: edit or comment, then pull; you confirm each listed change</small></div>
         <div class="loop">Revise until approved</div><div class="arrow"></div>
         <div class="box ask">Build now?</div>
         <div class="loop note">Not yet: the mock-up stays in mockup/ until you ask</div><div class="arrow"></div>
@@ -294,6 +299,7 @@ ul{margin:0;padding-left:20px}
     <tr><td>Change colours, fonts or scales</td><td><code>/brxp-design</code></td></tr>
     <tr><td>Refresh the token list after a site change</td><td><code>/brxp-design-system</code></td></tr>
     <tr><td>Update the plan or the Site context</td><td><code>/brxp-plan</code></td></tr>
+    <tr><td>Bring Paper edits back</td><td>"pull from Paper" (<code>/brxp-paper</code>)</td></tr>
     <tr><td>Add a mood board or mock-up you skipped</td><td><code>/brxp-mood</code>, <code>/brxp-mockup</code></td></tr>
   </table>
   </div>

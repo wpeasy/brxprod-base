@@ -10,7 +10,8 @@
       "Bash(node .claude/skills/brxp-mood/scripts/number.mjs:*)",
       "Bash(node .claude/skills/brxp-mood/scripts/contrast.mjs:*)",
       "Bash(node .claude/skills/brxp-mockup/scripts/pull-site.mjs:*)",
-      "Bash(node .claude/skills/brxp-mockup/scripts/check.mjs:*)"
+      "Bash(node .claude/skills/brxp-mockup/scripts/check.mjs:*)",
+      "Bash(node .claude/skills/brxp-paper/scripts/tokens.mjs:*)"
     ]
   }
 }

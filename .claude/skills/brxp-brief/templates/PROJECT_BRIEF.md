@@ -28,6 +28,8 @@
 _TODO_ — what is supplied (files in `inspiration/`, Figma / paper.design links,
 reference sites), each marked **High** fidelity or **Inspiration**; or none.
 
+**Mock-ups in:** _TODO_ — HTML (local) or Paper (file link), asked after the brief.
+
 ## Business
 
 | | |

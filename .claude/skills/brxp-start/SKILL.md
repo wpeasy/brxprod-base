@@ -32,10 +32,15 @@ only picks the next.
    *Colour scheme* is marked `Deferred`, pass over it to `brxp-plan` and what
    follows. Say each time that the design is still outstanding (`/brxp-design`
    when ready); leave it unticked.
-5. **Mood board:** after the brief, offer it **once**. Declined → tick it as
+5. **Medium:** after the brief, ask **once** how any mood board and mock-ups
+   are made: **static HTML** (local, the default) or **Paper.design**
+   (`brxp-paper`; needs a Paper account, Pro for a real project). Record it
+   under `PROJECT_BRIEF.md` › *Design material* as `Mock-ups in: HTML` or
+   `Paper`. The user can switch later; work done so far stays where it is.
+6. **Mood board:** after the brief, offer it **once**. Declined → tick it as
    `- [x] Mood board — skipped` and go to `brxp-design`. Never offer it again
    unprompted; the user can run `/brxp-mood` at any time.
-6. **Mock-ups:** after the plan, ask **once**: mock up pages locally first, or
+7. **Mock-ups:** after the plan, ask **once**: mock up pages first (in the recorded medium), or
    build straight into Bricks? Straight to Bricks → tick it as
    `- [x] Mock-up — skipped`.
 
